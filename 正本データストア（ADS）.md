@@ -1,5 +1,3 @@
-## 「正本データストア」(ADS)とは
-
 personiumではElasticSearchとファイルシステムで永続化データを管理しますが、ElasticSearchのデータ保全性の不安を補うためにElastic Searchで管理するデータについてはMySQLにもデータを書き込むという機構を用意しています。この機構をpersoniumではAuthentic Data Storeと呼んでいます。
 
 ADSはElasticSearchに格納されたデータのバックアップという位置づけともなります。dc1-recoveryツールは、ADSからElastic Searchにデータを
