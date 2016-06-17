@@ -124,12 +124,12 @@ GET
 
 ## 新Endpointの追加
 
- >①?code=XXXXXXX&state=YYYYYYYを受け取る
-  ②stateを検証する
-  ③Tokenエンドポイントにcode/ClientID/ClientSecretをPOSTする
-  ④IDTokenを受け取る
-  ⑤IDTokenを検証する
-  ⑥Accessトークンを発行する
+ * ①?code=XXXXXXX&state=YYYYYYYを受け取る
+ * ②stateを検証する
+ * ③Tokenエンドポイントにcode/ClientID/ClientSecretをPOSTする
+ * ④IDTokenを受け取る
+ * ⑤IDTokenを検証する
+ * ⑥Accessトークンを発行する
 
 
 ### 検討事項：名前候補
