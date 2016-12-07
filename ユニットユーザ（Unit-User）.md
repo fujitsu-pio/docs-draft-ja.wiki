@@ -1,6 +1,6 @@
 ユニットユーザとはセルのCRUD等ユニットレベルのAPIを操作する主体のこと。ユニットユーザは、ユニットユーザトークン（Unit User Token (UUT)）またはユニットマスタートークン（Unit Master Token (UMT)）を用いてAPIアクセスを行う。
 
-UUTはPCSソフトウェアをサービスとして提供するときに大きな役割を担うが、PCSはUUTを使わずUMTのみを使って運用することもできる。サービス・プロバイダがUUTを使う最大の動機は、セルの課金先をまとめて管理することである。すなわち、サービス・プロバイダが自身の顧客それぞれに異なるUUTを発行し、これをつかってセル CRUD APIアクセスをしてもらうことで以下が実現する。
+UUTはpersoniumをサービスとして提供するときに大きな役割を担うが、PersoniumはUUTを使わずUMTのみを使って運用することもできる。サービス・プロバイダがUUTを使う最大の動機は、セルの課金先をまとめて管理することである。すなわち、サービス・プロバイダが自身の顧客それぞれに異なるUUTを発行し、これをつかってセル CRUD APIアクセスをしてもらうことで以下が実現する。
 
 1. セル作成時、自身が持ち主であるという情報とともにセルが作成される。
 2. セル検索時、自身が作成したセル以外は検索されない。
@@ -62,7 +62,7 @@ curl localhost:8080/dc1-core/__ctl/Cell -X GET -v -k \
 UUTは以下の情報をつめたSAML Assertionに基づくOAuth2のBearerトークンである。
 
 |IssueInstant|認証した時刻|
-|issuer|ユニットが認めたURL。dc-config-default.propertiesの「io.personium.core.unitUser.issuers=」に認める任意のURLを記述|
+|issuer|ユニットが認めたURL。dc-config(-default).propertiesの「io.personium.core.unitUser.issuers=」に認める任意のURLを記述|
 |Subject\NameID|	ユニットユーザ名。任意の文字列。|
 |audience|ユニットルートURL|
 |attribute|Unit User Role|
@@ -76,8 +76,8 @@ UUTは以下の情報をつめたSAML Assertionに基づくOAuth2のBearerトー
 ただし、セルでのAccount認証でdc_targetにユニットのルートURLを与えることで発行されるトランスセルトークンは、UUTの要件を満たしており、ユニットの設定に特定のセルのURLを含めることでそのセルはUUT発行者となりうる。
 
 * 例
-* PCSセルでUUTを発行する場合
-* dc-config-default.propertiesの「com.fujitsu.dc.core.unitUser.issuers=https://fj.baas.jp.fujitsu.com/testCell/」を設定
+* セルでUUTを発行する場合
+* dc-config-default.propertiesの「io.personium.core.unitUser.issuers=https://demo.personium.io/testCell/」を設定
 
 ```shell
 curl https://demo.personium.io/testCell/__auth -X GET -v -k \
