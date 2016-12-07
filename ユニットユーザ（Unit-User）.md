@@ -11,7 +11,7 @@ UUTはpersoniumをサービスとして提供するときに大きな役割を�
 ユニットユーザは識別子を持ち、それをユニットユーザ名と呼ぶ。
 ユニットはユニットユーザ名の管理機構を持たず、外部の管理機構の存在を前提とする。
 
-![unituser](https://github.com/fujitsu-pio/docs-draft-ja/wiki/ユニットユーザ（Unit-User）/unituser.png)
+![unituser](/wiki/images/unituser.png)
 
 ## ユニットレベル制御エンティティ（セル）のオーナー属性
 
