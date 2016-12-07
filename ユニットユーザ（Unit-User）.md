@@ -75,9 +75,9 @@ UUTは以下の情報をつめたSAML Assertionに基づくOAuth2のBearerトー
 
 ただし、セルでのAccount認証でdc_targetにユニットのルートURLを与えることで発行されるトランスセルトークンは、UUTの要件を満たしており、ユニットの設定に特定のセルのURLを含めることでそのセルはUUT発行者となりうる。
 
-* * 例
-* * PCSセルでUUTを発行する場合
-* * dc-config-default.propertiesの「com.fujitsu.dc.core.unitUser.issuers=https://fj.baas.jp.fujitsu.com/testCell/」を設定
+* 例
+* PCSセルでUUTを発行する場合
+* dc-config-default.propertiesの「com.fujitsu.dc.core.unitUser.issuers=https://fj.baas.jp.fujitsu.com/testCell/」を設定
 
 ```shell
 curl https://demo.personium.io/testCell/__auth -X GET -v -k \
@@ -117,18 +117,18 @@ ULUUTは以下のような情報をつめた暗号化した（PCSローカルト
 
 なお、ユニットローカルユーザトークンの払い出しを行えるのは以下の条件を満たす認証を実施した場合である。
 
-* * ULUUT発行候補のアカウントが属するセルに対してPROPPATCHで設定を行う。
-* * セルへのPROPPATCHはオーナーのみ実行可能
-* * 上記アカウントに対して認証(パスワード認証、自分リフレッシュ認証が可能、トランスセル認証、他人リフレッシュ認証の場合は401エラー)を実施。その際、「dc_owner=true」クエリを送信する。
-* * dc_owner=true を指定した場合 dc_target クエリは無視する。（トランスセルトークンよりULUUT発行が優先される）
-* * ULUUT発行候補ではないアカウントへ認証が行われた場合は４０１とする。
+* ULUUT発行候補のアカウントが属するセルに対してPROPPATCHで設定を行う。
+* セルへのPROPPATCHはオーナーのみ実行可能
+* 上記アカウントに対して認証(パスワード認証、自分リフレッシュ認証が可能、トランスセル認証、他人リフレッシュ認証の場合は401エラー)を実施。その際、「dc_owner=true」クエリを送信する。
+* dc_owner=true を指定した場合 dc_target クエリは無視する。（トランスセルトークンよりULUUT発行が優先される）
+* ULUUT発行候補ではないアカウントへ認証が行われた場合は４０１とする。
 
 例：ULUUT発行許可設定
 
 ```
 curl http://localhost:8080/dc1-core/cell -X PROPPATCH -v -k \
--H "Authorization: Bearer c3s-innov" \
--H "X-Dc-Unit-User: sc-animal" \
+-H "Authorization: Bearer token" \
+-H "X-Dc-Unit-User: username" \
 -d '<?xml version="1.0" encoding="utf-8" ?>
 <D:propertyupdate xmlns:D="DAV:" xmlns:dc="urn:x-dc1:xmlns"><D:set><D:prop><dc:ownerRepresentativeAccounts><dc:account>engine</dc:account><dc:account>muto</dc:account></dc:ownerRepresentativeAccounts></D:prop></D:set></D:propertyupdate>'
 ```
