@@ -62,7 +62,6 @@ curl localhost:8080/dc1-core/__ctl/Cell -X GET -v -k \
 UUTは以下の情報をつめたSAML Assertionに基づくOAuth2のBearerトークンである。
 
 |IssueInstant|認証した時刻|
-|:--|:--|
 |issuer|ユニットが認めたURL。dc-config-default.propertiesの「io.personium.core.unitUser.issuers=」に認める任意のURLを記述|
 |Subject\NameID|	ユニットユーザ名。任意の文字列。|
 |audience|ユニットルートURL|
@@ -91,7 +90,6 @@ io.personium.core.unitUser.issuers は複数URL設定可能
 dc1-coreはユニットユーザのロールとして以下を認識する。Token内でその他のロールが付与されていたとしてもこれを認識はしない。（無視する）
 
 |{issuerUrl}/__role/__/unitAdmin|ユニット管理者|
-|:------|:---|
 
 ```
 https://fj.baas.jp.fujitsu.com/testCell1/__role/__/unitAdmin
@@ -110,7 +108,6 @@ ULUUTは以下のような情報をつめた暗号化した（PCSローカルト
 この際、セルのオーナーが未設定であれば昇格は失敗し401エラーになる。
 
 |issuerAt|認証した時刻|
-|:--|:--|
 |expires_in|有効な秒数|
 |Unit User Name|ユニットユーザ名|
 |Issuer|ユニットのホスト名。Hostヘッダ（マルチドメイン対応前）、X-Unit-Hostヘッダ（マルチドメイン対応後）|
