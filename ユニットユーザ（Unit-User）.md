@@ -90,7 +90,7 @@ io.personium.core.unitUser.issuers は複数URL設定可能
 
 dc1-coreはユニットユーザのロールとして以下を認識する。Token内でその他のロールが付与されていたとしてもこれを認識はしない。（無視する）
 
-|{issuerUrl}/__role/__/unitAdmin|ユニット管理者|
+|{issuerUrl}/\_\_role/\_\_/unitAdmin|ユニット管理者|
 
 ```
 https://demo.personium.io/testCell1/__role/__/unitAdmin
