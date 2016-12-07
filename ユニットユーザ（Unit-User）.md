@@ -35,7 +35,7 @@ UUTはpersoniumをサービスとして提供するときに大きな役割を�
 ### ユニットマスタートークン（Unit Master Token (UMT)）
 
 ユニット内で一意のトークンで、このトークンでアクセスするとUnit Adminとして扱われる。
-dc-config-default.propertiesの「com.fujitsu.dc.core.masterToken=」に任意の文字列を設定する。
+dc-config-default.propertiesの「io.personium.core.masterToken=」に任意の文字列を設定する。
 X-Dc-Unit-Userヘッダに任意の文字列を指定することで、その文字列をユニットユーザ名とするユニットユーザとして動くことも可能
 
 例
@@ -63,6 +63,7 @@ curl localhost:8080/dc1-core/__ctl/Cell -X GET -v -k \
 UUTは以下の情報をつめたSAML Assertionに基づくOAuth2のBearerトークンである。
 
 |IssueInstant|認証した時刻|
+|:--|:--|
 |issuer|ユニットが認めたURL。dc-config(-default).propertiesの「io.personium.core.unitUser.issuers=」に認める任意のURLを記述|
 |Subject\NameID|	ユニットユーザ名。任意の文字列。|
 |audience|ユニットルートURL|
@@ -78,7 +79,7 @@ UUTは以下の情報をつめたSAML Assertionに基づくOAuth2のBearerトー
 
 * 例
 * セルでUUTを発行する場合
-* dc-config-default.propertiesの「io.personium.core.unitUser.issuers=https://demo.personium.io/testCell/」を設定
+* dc-config-default.propertiesの`io.personium.core.unitUser.issuers=https://demo.personium.io/testCell/`を設定
 
 ```shell
 curl https://demo.personium.io/testCell/__auth -X GET -v -k \
@@ -91,6 +92,7 @@ io.personium.core.unitUser.issuers は複数URL設定可能
 dc1-coreはユニットユーザのロールとして以下を認識する。Token内でその他のロールが付与されていたとしてもこれを認識はしない。（無視する）
 
 |{issuerUrl}/\_\_role/\_\_/unitAdmin|ユニット管理者|
+|:--|:--|
 
 ```
 https://demo.personium.io/testCell1/__role/__/unitAdmin
@@ -109,6 +111,7 @@ ULUUTは以下のような情報をつめた暗号化した（PCSローカルト
 この際、セルのオーナーが未設定であれば昇格は失敗し401エラーになる。
 
 |issuerAt|認証した時刻|
+|:--|:--|
 |expires_in|有効な秒数|
 |Unit User Name|ユニットユーザ名|
 |Issuer|ユニットのホスト名。Hostヘッダ（マルチドメイン対応前）、X-Unit-Hostヘッダ（マルチドメイン対応後）|
