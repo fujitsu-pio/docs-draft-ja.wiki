@@ -49,7 +49,7 @@ curl localhost:8080/dc1-core/__ctl/Cell -X POST -v -k \
 ```
 
 
-https://pcs.jp.fujitsu.com/adm#pds というユニットユーザ名をオーナーとするセル一覧を取得
+https://demo.personium.io/adm#pds というユニットユーザ名をオーナーとするセル一覧を取得
 
 ```
 curl localhost:8080/dc1-core/__ctl/Cell -X GET -v -k \
@@ -92,7 +92,7 @@ dc1-coreはユニットユーザのロールとして以下を認識する。Tok
 |{issuerUrl}/__role/__/unitAdmin|ユニット管理者|
 
 ```
-https://fj.baas.jp.fujitsu.com/testCell1/__role/__/unitAdmin
+https://demo.personium.io/testCell1/__role/__/unitAdmin
 ```
 
 
