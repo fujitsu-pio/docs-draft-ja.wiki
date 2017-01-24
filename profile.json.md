@@ -7,6 +7,6 @@ profile.jsonファイルはPDSの公開プロフィール情報を配置する�
 {
   "DisplayName": "John Doe",
   "Description": "Senior Director, Personium Project",
-  "Image": null
+  "Image": "https://demo.personium.io/john.doe/__/profile.jpg"
 }
 ~~~
