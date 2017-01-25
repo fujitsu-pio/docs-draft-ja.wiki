@@ -1,5 +1,3 @@
-# Engine Extension実装、配備仕様
-
 ## JavaScript内から、Extension経由で利用可能なクラスの仕様
 
 ### 注意事項
