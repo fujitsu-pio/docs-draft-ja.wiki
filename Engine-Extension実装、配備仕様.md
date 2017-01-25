@@ -12,8 +12,8 @@
 * class名: Ext_{xxxxx}
 
 ##### 以下のいずれか１つの継承関係を満たすこと。
-* org.mozilla.javascript.ScriptableObjectを継承する
-* org.mozilla.javascript.Scriptableインタフェースを実装する
+* `org.mozilla.javascript.ScriptableObject` を継承する
+* `org.mozilla.javascript.Scriptable` インタフェースを実装する
 * `io.personium.engine.extension.support.AbstractExtensionScriptableObject` を継承する
 
 #### コンストラクタ
@@ -26,7 +26,7 @@
 ※ JavaScript内から呼び出されるメソッドは、public可視性を持つ必要がある。
 
 #### getClassName()
-* JavaScript内から見えるクラス名を返すように実装する。Javascript内では "_p.extension"スコープ内のクラスとして参照される。
+* JavaScript内から見えるクラス名を返すように実装する。Javascript内では `_p.extension` スコープ内のクラスとして参照される。
 #### jsFunction_{メソッド名}
 * JavaScript内から呼び出されるメソッド の実装
 * __※ 同一メソッド名によるオーバーロードは行えない。コンパイルは可能だが、Rhinoによる javascript呼び出しでエラーとなる。__
