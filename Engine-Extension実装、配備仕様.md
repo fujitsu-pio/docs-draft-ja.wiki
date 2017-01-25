@@ -153,8 +153,8 @@ Javaの Auto-Boxing機能により、int/double/java.lang.String等の適切な�
  * Javaから以下の復帰値を返すと、JavaScript内の対応オブジェクトに自動変換されて返る。
  * Booleanオブジェクト → Boolean
  * java.lang.Numberオブジェクト → Number
-##### Characterオブジェクト、Stringオブジェクト → String
-  * null → null
+ * Characterオブジェクト、Stringオブジェクト → String
+ * null → null
 
 ##### その他返却可能なクラスオブジェクト
   * InputStream → DcInputStream に変換されて返却
@@ -171,9 +171,9 @@ Javaの Auto-Boxing機能により、int/double/java.lang.String等の適切な�
 throw ExtensionErrorConstructor.construct(message);
 ```
 
-** Extensionの Javaクラスから発せられた例外は、JavaScriptに対し以下の型に変換されて返される。
-*** JavaScriptの Errorオブジェクト
-**** プロパティ: name, message
+### Extensionの Javaクラスから発せられた例外は、JavaScriptに対し以下の型に変換されて返される。
+#### JavaScriptの Errorオブジェクト
+* プロパティ: name, message
 
 ## パッケージング、配備方法
 
@@ -193,7 +193,7 @@ throw ExtensionErrorConstructor.construct(message);
 #### Extension用の Javaクラス及び関連クラスは、jarファイルにパッケージングする。一つの jarファイルに複数の Extension用クラスをパッケージングしても構わない。
 ##### 以下に留意すること
 * Extensionは personium-engineアプリケーション上で動作するため、personium-engineのクラスローダがロード可能なクラスはパッケージングする必要はない。
-#### %{color: red}V1.3.20時点では親クラスローダ(personium-engine)側でロードされたクラスが優先されるため、特に問題は発生しない。しかし将来的な計画として Extensionの jar側に任意バージョンのライブラリを同梱することでそちらを優先使用するクラスローダに変更する可能性がある。このため本留意事項については「personium-engineのクラスローダがロード可能なクラスはパッケージングしてはならない。」と解釈しておくことを推奨する。%
+#### V1.3.20時点では親クラスローダ(personium-engine)側でロードされたクラスが優先されるため、特に問題は発生しない。しかし将来的な計画として Extensionの jar側に任意バージョンのライブラリを同梱することでそちらを優先使用するクラスローダに変更する可能性がある。このため本留意事項については「personium-engineのクラスローダがロード可能なクラスはパッケージングしてはならない。」と解釈しておくことを推奨する。
 * 上記のためには、pom.xml の dependencyモジュールの scopeタグ内の記述を "provided" とすることで、Mavenビルドは可能だが jarには含まない設定とすることができる。
 * personium-engineのクラスローダが Extension用のクラスローダの親となる。このため personium-engine側のクラスローダと Extension用の jarの両方に同じクラスが存在する場合、personium-engine側のクラスが利用される。
 * 当然のことだが personium-engine と Extension用のjarのどちらにも存在しないクラスを参照した場合、ClassNotFoundException または NoClassDefFoundErrorが発生する。
