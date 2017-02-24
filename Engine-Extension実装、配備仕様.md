@@ -33,6 +33,7 @@
 
 #### jsGet_{プロパティ名}
 * JavaScript内からのプロパティ値取得用のメソッド実装
+
 #### jsSet_{プロパティ名}
 * JavaScript内からのプロパティ値設定用のメソッド実装
 
@@ -172,6 +173,7 @@ throw ExtensionErrorConstructor.construct(message);
 ```
 
 ### Extensionの Javaクラスから発せられた例外は、JavaScriptに対し以下の型に変換されて返される。
+
 #### JavaScriptの Errorオブジェクト
 * プロパティ: name, message
 
@@ -180,10 +182,13 @@ throw ExtensionErrorConstructor.construct(message);
 ### パッケージング
 
 #### Artifact
+
 ##### Extension機能は以下の Artifactから構成される。
+
 ##### jarファイル
 * Extension用 Javaクラスおよび依存クラスファイルを含む jarファイル
 * 1つの jarファイルに複数の Extension用クラスが含まれる場合もある。
+
 ##### (optional) Extensionクラス用プロパティファイル
 * io.personium.engine.extension.support.AbstractExtensionScriptableObjectを継承した Extension用 Javaクラスが利用するプロパティファイル。利用しない場合は作成する必要はない。
 * jarファイルの場合と異なり、プロパティファイルは Extension用 Javaクラス毎に作成する。
@@ -191,8 +196,10 @@ throw ExtensionErrorConstructor.construct(message);
 ### jarファイル
 
 #### Extension用の Javaクラス及び関連クラスは、jarファイルにパッケージングする。一つの jarファイルに複数の Extension用クラスをパッケージングしても構わない。
+
 ##### 以下に留意すること
 * Extensionは personium-engineアプリケーション上で動作するため、personium-engineのクラスローダがロード可能なクラスはパッケージングする必要はない。
+
 #### V1.3.20時点では親クラスローダ(personium-engine)側でロードされたクラスが優先されるため、特に問題は発生しない。しかし将来的な計画として Extensionの jar側に任意バージョンのライブラリを同梱することでそちらを優先使用するクラスローダに変更する可能性がある。このため本留意事項については「personium-engineのクラスローダがロード可能なクラスはパッケージングしてはならない。」と解釈しておくことを推奨する。
 * 上記のためには、pom.xml の dependencyモジュールの scopeタグ内の記述を "provided" とすることで、Mavenビルドは可能だが jarには含まない設定とすることができる。
 * personium-engineのクラスローダが Extension用のクラスローダの親となる。このため personium-engine側のクラスローダと Extension用の jarの両方に同じクラスが存在する場合、personium-engine側のクラスが利用される。
