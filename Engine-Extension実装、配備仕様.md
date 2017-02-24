@@ -17,8 +17,10 @@
 * `io.personium.engine.extension.support.AbstractExtensionScriptableObject` を継承する
 
 #### コンストラクタ
+
 #####  デフォルトコンストラクタ
 * Javaのデフォルトコンストラクタの定義が必要 (public)
+
 ##### jsConstructor({引数}...)
 * JavaScript内で newされた場合に呼ばれるメソッド. 可視性は publicであること。
 
