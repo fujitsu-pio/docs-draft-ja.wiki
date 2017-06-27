@@ -160,8 +160,8 @@ Javaの Auto-Boxing機能により、int/double/java.lang.String等の適切な�
  * null → null
 
 ##### その他返却可能なクラスオブジェクト
-  * InputStream → DcInputStream に変換されて返却
-  * NativeObject → DcJSONObject に変換されて返却
+  * InputStream → PersoniumInputStream に変換されて返却
+  * NativeObject → PersoniumJSONObject に変換されて返却
   * ArrayList<?>  → NativeArrayに変換されて返却
 
   * ※ 上記以外は、ClassShutterが返却拒否を行うため返却できない仕様としている。
@@ -202,7 +202,7 @@ throw ExtensionErrorConstructor.construct(message);
 ##### 以下に留意すること
 * Extensionは personium-engineアプリケーション上で動作するため、personium-engineのクラスローダがロード可能なクラスはパッケージングする必要はない。
 
-#### V1.3.20時点では親クラスローダ(personium-engine)側でロードされたクラスが優先されるため、特に問題は発生しない。しかし将来的な計画として Extensionの jar側に任意バージョンのライブラリを同梱することでそちらを優先使用するクラスローダに変更する可能性がある。このため本留意事項については「personium-engineのクラスローダがロード可能なクラスはパッケージングしてはならない。」と解釈しておくことを推奨する。
+> V1.3.20時点では親クラスローダ(personium-engine)側でロードされたクラスが優先されるため、特に問題は発生しない。しかし将来的な計画として Extensionの jar側に任意バージョンのライブラリを同梱することでそちらを優先使用するクラスローダに変更する可能性がある。このため本留意事項については「personium-engineのクラスローダがロード可能なクラスはパッケージングしてはならない。」と解釈しておくことを推奨する。
 * 上記のためには、pom.xml の dependencyモジュールの scopeタグ内の記述を "provided" とすることで、Mavenビルドは可能だが jarには含まない設定とすることができる。
 * personium-engineのクラスローダが Extension用のクラスローダの親となる。このため personium-engine側のクラスローダと Extension用の jarの両方に同じクラスが存在する場合、personium-engine側のクラスが利用される。
 * 当然のことだが personium-engine と Extension用のjarのどちらにも存在しないクラスを参照した場合、ClassNotFoundException または NoClassDefFoundErrorが発生する。
