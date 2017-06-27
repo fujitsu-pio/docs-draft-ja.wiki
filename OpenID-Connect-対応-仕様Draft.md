@@ -11,6 +11,7 @@
 ★Yahoo
   GET ｛Endpoint_URL｝?response_type=code&client_id=[Unit登録値]&redirect_uri=【code/state受け取りエンドポイント】&scope=openid+email+profile+address【任意】&state=[発行値]
 ```
+
 ```
   ★Google
   GET ｛Endpoint_URL｝?response_type=code&client_id=[Unit登録値]&redirect_uri=【code/state受け取りエンドポイント】&scope=openid%20email%20profile【任意】&state=[発行値]
@@ -29,6 +30,7 @@
   Content-Type： application/x-www-form-urlencoded
   grant_type=authorization_code（固定）&code=【受け取ったコード】&redirect_uri=【↑と同じ】
 ```
+
 ```  
   ★Google
   POST ｛Endpoint_URL｝
@@ -52,6 +54,7 @@
   GET ｛Endpoint_URL｝?response_type=code+id_token&client_id=[Unit登録値]&redirect_uri=【code/state受け取りエンドポイント】&scope=openid+email+profile+address【任意】&state=[発行値]&nonce=[発行値]
 
 ```
+
 ```
   ★Google
   GET ｛Endpoint_URL｝?response_type=token+id_token&client_id=[Unit登録値]&redirect_uri=【code/state受け取りエンドポイント】&scope=openid%20email%20profile【任意】&state=[発行値]
@@ -91,12 +94,14 @@
 # 実装内容(随時変更)
 
 ##  /\_\_authzの機能追加
+
 ```
 GET 
 ?response_type=token (token id_token)
 &client_id=(アプリ設定時に指定された値・必須)
 &redirect_uri=（任意値・必須）
 ```
+
 * ①IdPの選択をユーザーから受け付ける(Yahoojp / Google)
 * ②Stateを発行して、IdPに送信する
 * ③code受け取りエンドポイント（なぞ）をredirect_uriとして指定する
