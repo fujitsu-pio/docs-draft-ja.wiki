@@ -7,7 +7,7 @@
 
 1. Authorizationエンドポイントへのリクエスト
 
-````
+```
 ★Yahoo
   GET ｛Endpoint_URL｝?response_type=code&client_id=[Unit登録値]&redirect_uri=【code/state受け取りエンドポイント】&scope=openid+email+profile+address【任意】&state=[発行値]
 ```
