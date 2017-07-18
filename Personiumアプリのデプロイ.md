@@ -58,19 +58,23 @@ Schema認証とは、リソースにアクセスする主体が、個人のCell�
 ### 2. Cell管理クライアント（Homeアプリ）
 
 Cell管理クライアントは、Cellの所有者であるユーザーがCellの管理権限相当の操作を行うためのGUIのことを指す。
-Cellの管理権限相当の操作はCellレベルAPIと
+Cellの管理権限相当の操作はCellレベルAPIで
+詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
 
+#### デプロイ方法
 
-
+Homeアプリの関しては、現状の実装においては特別なCellに置く必要は無く、一般的なWebサーバにデプロイすることで使用可能である。
+> なお、PersoniumのWebDAVコレクション内にRead権限でデプロイすることでWebサーバとして振舞うことも可能である。
 
 ### 3. Unit管理クライアント 
-Unit管理クライアントはUnitレベルの操作（Cellの新規作成や削除などの管理操作）を
-以下の
 
-#### UnitManager
+Unit管理クライアントはUnitレベルの操作（Cellの新規作成や削除などの管理操作）を実施するためのGUIである。現状以下のものが公開されている。
 
-#### Cell作成クライアント（app-sample-unitadmin）
+1. [UnitManager]()
+1. [Cell作成クライアント（app-sample-unitadmin）]()
+1.  (参考)[PCUI]()
 
-#### (参考)PCUI
-Unit管理相当の操作が可能なRubyベースのCUIツールです
+#### デプロイ方法
 
+UnitManagerに関しては、Homeアプリと同様に、一般的なWebサーバにデプロイすることで使用可能である。
+また、electronフレームワークにネイティブ化
