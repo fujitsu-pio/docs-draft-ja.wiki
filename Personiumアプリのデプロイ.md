@@ -69,10 +69,11 @@ Homeアプリの関しては、現状の実装においては特別なCellに置
 ### 3. Unit管理クライアント 
 
 Unit管理クライアントはUnitレベルの操作（Cellの新規作成や削除などの管理操作）を実施するためのGUIである。現状以下のものが公開されている。
+これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するため、Unit内の全API操作が可能である。
 
-1. [UnitManager]()
-1. [Cell作成クライアント（app-sample-unitadmin）]()
-1.  (参考)[PCUI]()
+1. [UnitManager](https://github.com/personium/unit-manager)
+1. [Cell作成クライアント（app-sample-unitadmin）](https://github.com/fujitsu-pio/app-sample-unitadmin)
+1.  (参考)[PCUI](https://github.com/personium/pcui)
 
 #### デプロイ方法
 
