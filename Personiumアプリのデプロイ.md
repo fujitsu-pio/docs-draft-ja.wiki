@@ -61,6 +61,9 @@ Cell管理クライアントは、Cellの所有者であるユーザーがCell�
 Cellの管理権限相当の操作はCellレベルAPIで
 詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
 
+#### サンプル実装
+ [Homeアプリ](http://personium.io/demo/home-app/box-resources/ja/login.html?mode=global)
+
 #### デプロイ方法
 
 Homeアプリの関しては、現状の実装においては特別なCellに置く必要は無く、一般的なWebサーバにデプロイすることで使用可能である。
