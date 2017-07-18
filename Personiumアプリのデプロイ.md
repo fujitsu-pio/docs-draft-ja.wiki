@@ -21,14 +21,23 @@ Personiumでは、使用するAPIの権限レベルに応じて、大きく以�
 
 一般アプリは、個人の所有するPDS（Cell）内の、アプリ毎の特定領域（Box）に対してのみデータの操作が可能なGUIである。
 対象となるデータは、アプリ提供者が実際に行っているWebなどのサービスに特化したものが想定される。
-通常のアプリディベロッパーは、この一般アプリの枠組みでアプリを開発し、Personium Cell の所有者にインストールしてもらうことでCell内の情報にアクセスすることが可能
+通常のアプリディベロッパーは、この一般アプリの枠組みでアプリを開発し、Personium Cell の所有者にインストールしてもらうことでCell内の情報にアクセスすることが可能となる
 
-https://github.com/fujitsu-pio/calorie-smile-app
-https://github.com/fujitsu-pio/myboard-app
-https://github.com/fujitsu-pio/wakaba-user-app
+##### 実装例
 
-##### コードの構造
+* [カロリースマイル連携](https://github.com/fujitsu-pio/calorie-smile-app)
+* [MｙBoard](https://github.com/fujitsu-pio/myboard-app)
+* [個人データ仲介モデル](https://github.com/fujitsu-pio/wakaba-user-app)
+etc
 
+##### コード,　フォルダの構造
+
+bar 
+icon
+src
+
+profile.json
+launch.json
 
 ### 2. Cell管理クライアント（Homeアプリ）
 
