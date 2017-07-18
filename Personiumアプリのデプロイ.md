@@ -4,9 +4,8 @@ Personiumのインターフェースは基本的にREST APIのみでありGUIを
 とはいえ、人間が操作するためのGUIは当然のように必要であるので、PersoniumプロジェクトではサンプルとなるGUI実装を公開している。<br>
 公開しているサンプルを用いて、アプリディベロッパーによって自由に開発することが可能である。<br>
 
-ただし、注意すべきことは、PersoniumがOpenなエコシステムとして多くのプレーヤーに参入してもらうことを想定し、Webにおける各種プロトコルや、AndroidなどのMobile OSと同様に、ある程度の規約が存在する。<br>
-> アプリの規約に関してはあまり明文化されておらず、新たにアプリ開発に取り組むディベロッパーに対する障壁となっているという課題がある。<br>
-> そのため、まずはこのWikiにおいてドラフトのドラフトとして、体裁等はさておき情報公開のために記述していくこととする。<br>
+ただし、注意すべきことは、Openなエコシステムとして多くのプレーヤーにアプリ開発を参入してもらうことを想定し、ある程度の規約が存在する。（その点についてはWebにおける各種プロトコルや、AndroidなどのMobile OSと同様である）<br>
+> Personiumアプリ規約はあまり明文化されておらず、新たにアプリ開発に取り組むディベロッパーに対する障壁となっているため、まずはこのWikiにおいてドラフトのドラフトとして、体裁等はさておき情報公開のために記述していくこととする。<br>
 <br>
 
 ### アプリの種類
@@ -14,8 +13,9 @@ Personiumでは、使用するAPIの権限レベルに応じて、大きく以�
 
 1. 一般アプリ
 1. Cell管理クライアント（Homeアプリ）
-1. Unit管理クライアント類
+1. Unit管理クライアント
 
+APIの分類についての詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
 以降はこれらのそれぞれについて、定義やデプロイ方法を記載する。
 
 ### 1. 一般アプリ 
@@ -26,15 +26,15 @@ Personiumでは、使用するAPIの権限レベルに応じて、大きく以�
 
 ##### 実装例
 
+* [MｙBoard](https://github.com/fujitsu-pio/myboard-app)（ミニマム実装）
 * [カロリースマイル連携](https://github.com/fujitsu-pio/calorie-smile-app)
-* [MｙBoard](https://github.com/fujitsu-pio/myboard-app)
-* [個人データ仲介モデル](https://github.com/fujitsu-pio/wakaba-user-app)
+* [個人データ仲介モデル（わかば市情報バンク）](https://github.com/fujitsu-pio/wakaba-user-app)
 <br>etc
 
-##### コード,　フォルダの構造
+##### フォルダ構造
 
-GitHubで公開している各種アプリのアプリリソースは、フォルダ構成は一定のルールで格納されており、このアプリリソースをPersoniumのCell（**アプリCell**）に**全公開**でデプロイすることで、ユーザーがインストールし、利用することが可能となる。<br>
-> アプリCellは通常の「人」に対応しない、「アプリ」というオブジェクトに対応する特殊なCellの一つである。（PersoniumエコシステムではこのようなCellが他にも存在することは注意されたい）
+GitHubで公開している各種アプリのアプリリソースは、フォルダ構成は一定のルールで格納されており、このアプリリソースをPersoniumのCell（**アプリCell**）にデプロイすることで、ユーザーがインストールし、利用することが可能となる。<br>
+> アプリCellは通常の「人」に対応しない、「アプリ」というオブジェクトに対応する特殊なCellの一つである。
 
 以下にGitHubで公開しているアプリリソースの構造と、デプロイ方法をまとめる。<br>
 
@@ -48,7 +48,7 @@ GitHubで公開している各種アプリのアプリリソースは、フォ�
 
 ##### Schema認証（アプリ認証）
 
-Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にすべきである（MUSTか SHOULDのニュアンス）<br>
+Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない<br>
 Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](https://personium.github.io/ja/app-developer/schema_auth.html)を参照されたい。
 
 > 補足:
@@ -62,17 +62,19 @@ Cellの管理権限相当の操作はCellレベルAPIで
 詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
 
 #### サンプル実装
+
  [Homeアプリ](http://personium.io/demo/home-app/box-resources/ja/login.html?mode=global)
 
 #### デプロイ方法
 
-Homeアプリの関しては、現状の実装においては特別なCellに置く必要は無く、一般的なWebサーバにデプロイすることで使用可能である。
-> なお、PersoniumのWebDAVコレクション内にRead権限でデプロイすることでWebサーバとして振舞うことも可能である。
+サンプルHomeアプリの関しては、現状の実装においては特別なCellに置く必要は無く、一般的なWebサーバにデプロイすることで使用可能である。
+その場合は、URLクエリにてmode=globalを設定し、続いてtarget=[CellURL]を指定することで、ログイン対象Cellを指定することができる。
+> PersoniumのWebDAVコレクション内にRead権限でデプロイし、疑似Webサーバとしてアプリをデプロイする場合はmode=localを指定するデプロイ方法もある。
 
 ### 3. Unit管理クライアント 
 
 Unit管理クライアントはUnitレベルの操作（Cellの新規作成や削除などの管理操作）を実施するためのGUIである。現状以下のものが公開されている。
-これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するため、Unit内の全API操作が可能である。
+これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するため、Cell作成などのUnitレベルのAPI操作が可能である。
 
 1. [UnitManager](https://github.com/personium/unit-manager)
 1. [Cell作成クライアント（app-sample-unitadmin）](https://github.com/fujitsu-pio/app-sample-unitadmin)
