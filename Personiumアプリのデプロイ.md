@@ -96,7 +96,7 @@ Unit管理クライアントはUnitレベルの操作（Cellの新規作成や�
 1. [Cell作成クライアント（app-sample-unitadmin）](https://github.com/fujitsu-pio/app-sample-unitadmin)
 1.  (参考)[PCUI](https://github.com/personium/pcui)
 
-これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するためであり、ログイン時にはそれらを取得するための情報(以下4つ)を何らかの形でインプットする必要がある。<br>
+これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するため、ログイン時にはそれらを取得するための情報(以下4つ)を何らかの形でインプットする必要がある。<br>
 
 1. Personium環境のURL
 1. UnitAdminCellのセル名（PersoniumのUnitConfigで規定）
