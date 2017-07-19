@@ -74,7 +74,7 @@ Cellの管理権限相当の操作はCellレベルAPIで
 ### 3. Unit管理クライアント 
 
 Unit管理クライアントはUnitレベルの操作（Cellの新規作成や削除などの管理操作）を実施するためのGUIである。現状以下のものが公開されている。
-これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するため、Cell作成などのUnitレベルのAPI操作が可能である。
+これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するためであり、ログイン時にはそれらの情報を入力する必要がある。
 
 1. [UnitManager](https://github.com/personium/unit-manager)
 1. [Cell作成クライアント（app-sample-unitadmin）](https://github.com/fujitsu-pio/app-sample-unitadmin)
