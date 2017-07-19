@@ -1,0 +1,116 @@
+## Personiumアプリの開発方法
+
+Personiumのインターフェースは基本的にREST APIのみでありGUIを持たない実装となっている。<br>
+とはいえ、エンドユーザーが利用するためにGUIは必須であるので、PersoniumプロジェクトではサンプルとなるGUI実装を公開している。<br>
+公開しているサンプルを用いて、アプリディベロッパーによって自由に開発することが可能である。<br>
+
+ただし、Personiumアプリにおいて注意すべきことは、Openなエコシステムとして多くのプレーヤーにアプリ開発を参入してもらうことを想定し、ある程度の規約が存在することである。（その点についてはWebにおける各種プロトコルや、AndroidなどのMobile OSと同様である）<br>
+> Personiumアプリ規約はあまり明文化されておらず、新たにアプリ開発に取り組むディベロッパーに対する障壁となっているため、まずはこのWikiにおいてドラフトのドラフトとして、体裁等はさておき情報公開のために記述していくこととする。<br>
+<br>
+
+### アプリの種類
+Personiumでは、使用するAPIの権限レベルに応じて、大きく以下の3種類のGUIに分類される<br>
+
+1. [一般アプリ](#1-%E4%B8%80%E8%88%AC%E3%82%A2%E3%83%97%E3%83%AA)
+1. [Cell管理クライアント（Homeアプリ）](#2-cell%E7%AE%A1%E7%90%86%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88home%E3%82%A2%E3%83%97%E3%83%AA)
+1. [Unit管理クライアント](#3-unit%E7%AE%A1%E7%90%86%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88)
+
+APIの分類についての詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
+以降はこれらのそれぞれについて、定義やデプロイ方法を記載する。
+
+### 1. 一般アプリ 
+
+一般アプリは、個人の所有するPDS（Cell）内の、アプリ毎の特定領域（Box）に対してのみデータの操作が可能なGUIである。<br>
+対象となるデータは、アプリ提供者が実際に行っている（Webなどの）各サービスに特化したものが想定される。
+通常のアプリディベロッパーは、この一般アプリの枠組みでアプリを開発し、Personium Cell の所有者にインストールしてもらうことで、Personiumプラットフォーム上で自身のサービスを展開できる。
+
+#### メリット
+Personiumアプリの枠組みを利用してサービスアプリケーションを利用・提供するメリットは以下である。
+
+* ユーザー：自身のPDS(Personium Cell)内にデータを一元的に保持しつつ、様々なWebサービスを利用することが可能である。サービス提供者に提供するデータ範囲も規定でき、さらにサービサーによる情報漏洩のリスクを軽減できる。
+* サービス提供者：パーソナルデータはユーザー自身のPersonium Cellにあるため、最低限のデータ管理を行う程度で済む（漏洩リスク軽減）。また、ユーザーがPDSに一元管理しているデータに対して参照アクセス依頼をかけることができ、ユーザーから承認されればデータを閲覧することも可能となる（マーケット調査やアンケート機能の代替）
+
+##### 実装例
+
+* [MｙBoard](https://github.com/fujitsu-pio/myboard-app)（ミニマム実装）
+* [カロリースマイル連携](https://github.com/fujitsu-pio/calorie-smile-app)
+* [個人データ仲介モデル（わかば市情報バンク）](https://github.com/fujitsu-pio/wakaba-user-app)
+<br>etc
+
+##### フォルダ構造
+
+GitHubで公開している各種アプリのアプリリソースは、フォルダ構成は一定のルールで格納されており、このアプリリソースをPersoniumのCell（**アプリCell**）にデプロイすることで、ユーザーがインストールし、利用することが可能となる。<br>
+> アプリCellは通常の「人」に対応しない、「アプリ」というオブジェクトに対応する特殊なCellの一つである。
+
+以下にGitHubで公開しているアプリリソースの構造と、デプロイ方法をまとめる。<br>
+
+|#|フォルダ、ファイル|用途|
+|:--|:-------|:---|
+|1|bar     |各ユーザーの[box内にデータ構造を展開するarchiveファイル](https://personium.github.io/ja/user_guide/006_Box_install.html)のソース。.bar形式にZip圧縮してデプロイする（[barファイル詳細](https://personium.github.io/ja/apiref/1.5.2/301_Bar_File.html)）|
+|2|icon    |Homeアプリ内で表示されるicon|
+|3|src     |アプリ共通リソース。直接アクセスする|
+|4|profile.json|アプリの概要を記載したドキュメント。インストール画面で表示|
+|5|launch.json|アプリの起動URIを記述したドキュメント。URLスキームをカスタムすることにより、ネイティブアプリを起動することが可能となる予定|
+
+##### Schema認証（アプリ認証）
+
+Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない。<br>
+Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](https://personium.github.io/ja/app-developer/schema_auth.html)を参照されたい。<br>
+開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはSchema認証後トークンを別途取得する必要がある。
+
+> 補足:
+> 今後、このSchema認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
+
+
+### 2. Cell管理クライアント（Homeアプリ）
+
+Cell管理クライアントは、Cellの所有者であるユーザーがCellの管理権限相当の操作を行うためのGUIのことを指す。
+Cellの管理権限相当の操作はCellレベルAPIで
+詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
+
+#### 機能
+ Cell管理クライアントはおおまかに以下の機能を有しています。
+
+1. Cell管理権限（root）によるデータ全体管理
+1. Cell（PDS）所有者情報（Account、profile等）の登録・変更
+1. 他Cellとの関係登録、メッセージによる登録依頼 (いわゆる友達登録のようなもの)
+1. 関係登録後、アクセス許可された他Cell内データの参照
+1. アプリに紐づくBox(データ構造）のインストール
+1. アプリの起動（ランチャー）
+
+また以下の機能は計画中です
+1. アプリ利用データ権限管理、BOXアンインストール
+1. Cell内データのエクスプローラ
+1. ネイティブアプリ実装
+1. QRコード、NFC等によるCell URLの入力不要化
+
+#### サンプル実装
+
+ [Homeアプリ](http://personium.io/demo/home-app/box-resources/ja/login.html?mode=global)
+
+#### デプロイ方法
+
+サンプルHomeアプリの関しては、現状の実装においては特別なCellに置く必要は無く、一般的なWebサーバにデプロイすることで使用可能である。
+その場合は、URLクエリにてmode=globalを設定し、続いてtarget=[CellURL]を指定することで、ログイン対象Cellを指定することができる。
+また、PersoniumのWebDAVコレクション内に配備し、疑似Webサーバとしてアプリをデプロイする場合は、mode=localを指定することで、そのCellの特化した形で利用可能である（ローカルモード）。
+
+### 3. Unit管理クライアント 
+
+Unit管理クライアントはUnitレベルの操作（Cellの新規作成や削除などの管理操作）を実施するためのGUIである。現状以下のものが公開されている。
+
+1. [UnitManager](https://github.com/personium/unit-manager)
+1. [Cell作成クライアント（app-sample-unitadmin）](https://github.com/fujitsu-pio/app-sample-unitadmin)
+1.  (参考)[PCUI](https://github.com/personium/pcui)
+
+これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するため、ログイン時にはそれらを取得するための情報(以下4つ)を何らかの形でインプットする必要がある。<br>
+
+1. Personium環境のURL
+1. UnitAdminCellのセル名（PersoniumのUnitConfigで規定）
+1. UnitAdminアカウント
+1. UnitAdminのパスワード
+
+
+#### デプロイ方法
+
+UnitManagerに関しては、Homeアプリと同様に、一般的なWebサーバにデプロイすることで使用可能である。<br>
+> Electronフレームワークを用いてネイティブ化することも検討中
