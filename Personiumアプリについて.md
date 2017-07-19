@@ -1,4 +1,4 @@
-## Personiumアプリの開発方法
+## Personiumアプリについて
 
 Personiumのインターフェースは基本的にREST APIのみでありGUIを持たない実装となっている。<br>
 とはいえ、エンドユーザーが利用するためにGUIは必須であるので、PersoniumプロジェクトではサンプルとなるGUI実装を公開している。<br>
