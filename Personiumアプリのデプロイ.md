@@ -48,8 +48,9 @@ GitHubで公開している各種アプリのアプリリソースは、フォ�
 
 ##### Schema認証（アプリ認証）
 
-Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない<br>
-Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](https://personium.github.io/ja/app-developer/schema_auth.html)を参照されたい。
+Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない。<br>
+Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](https://personium.github.io/ja/app-developer/schema_auth.html)を参照されたい。<br>
+開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはSchema認証後トークンを別途取得する必要がある。
 
 > 補足:
 > 今後、このSchema認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
