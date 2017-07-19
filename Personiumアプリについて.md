@@ -7,6 +7,8 @@ Personiumのインターフェースは基本的にREST APIのみでありGUIを
 
 ただし、Personiumアプリにおいて注意すべきことは、Openなエコシステムとして多くのプレーヤーにアプリ開発を参入してもらうことを想定し、ある程度の規約が存在することである。（その点についてはWebにおける各種プロトコルや、AndroidなどのMobile OSと同様である）<br>
 
+### 挙動イメージ
+
 [YouTube動画](https://www.youtube.com/watch?v=qlq0xM5TGiw&index=3&list=PLZDdjLhDam_SvjUZ5hN7I70KubzMEy3AX)
 ### アプリの種類
 Personiumでは、使用するAPIの権限レベルに応じて、大きく以下の3種類のGUIに分類される<br>
