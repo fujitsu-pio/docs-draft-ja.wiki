@@ -62,6 +62,22 @@ Cell管理クライアントは、Cellの所有者であるユーザーがCell�
 Cellの管理権限相当の操作はCellレベルAPIで
 詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
 
+#### 機能
+ Cell管理クライアントはおおまかに以下の機能を有しています。
+
+1. Cell管理権限（root）によるデータ全体管理
+1. Cell（PDS）所有者情報（Account、profile等）の登録・変更
+1. 他Cellとの関係登録、メッセージによる登録依頼 (いわゆる友達登録のようなもの)
+1. 関係登録後、アクセス許可された他Cell内データの参照
+1. アプリデータ構造のインストール、権限管理（未実装）、アンインストール（未実装）
+1. アプリの起動（ランチャー）
+
+また以下の機能は計画中です
+1. Cell内データのエクスプローラ
+1. ネイティブアプリ実装
+1. QRコード、NFC等によるCell URLの入力不要化
+
+
 #### サンプル実装
 
  [Homeアプリ](http://personium.io/demo/home-app/box-resources/ja/login.html?mode=global)
