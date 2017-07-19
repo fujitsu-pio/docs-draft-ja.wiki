@@ -11,9 +11,9 @@ Personiumのインターフェースは基本的にREST APIのみでありGUIを
 ### アプリの種類
 Personiumでは、使用するAPIの権限レベルに応じて、大きく以下の3種類のGUIに分類される<br>
 
-1. 一般アプリ
-1. Cell管理クライアント（Homeアプリ）
-1. Unit管理クライアント
+1. [一般アプリ](#1-%E4%B8%80%E8%88%AC%E3%82%A2%E3%83%97%E3%83%AA)
+1. [Cell管理クライアント（Homeアプリ）](#)
+1. [Unit管理クライアント](#)
 
 APIの分類についての詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
 以降はこれらのそれぞれについて、定義やデプロイ方法を記載する。
