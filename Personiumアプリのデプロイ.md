@@ -40,7 +40,7 @@ GitHubで公開している各種アプリのアプリリソースは、フォ�
 
 |#|フォルダ、ファイル|用途|
 |:--|:-------|:---|
-|1|bar     |各ユーザーのbox内にデータ構造を展開するarchiveファイルのソース。.bar形式にZip圧縮してデプロイする|
+|1|bar     |各ユーザーの[box内にデータ構造を展開するarchiveファイル](https://personium.github.io/ja/user_guide/006_Box_install.html)のソース。.bar形式にZip圧縮してデプロイする（[barファイル詳細](https://personium.github.io/ja/apiref/1.5.2/301_Bar_File.html)）|
 |2|icon    |Homeアプリ内で表示されるicon|
 |3|src     |アプリ共通リソース。直接アクセスする|
 |4|profile.json|アプリの概要を記載したドキュメント。インストール画面で表示|
