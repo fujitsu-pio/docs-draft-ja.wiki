@@ -98,6 +98,14 @@ Cellの管理権限相当の操作はCellレベルAPIで
 その場合は、URLクエリにてmode=globalを設定し、続いてtarget=[CellURL]を指定することで、ログイン対象Cellを指定することができる。
 また、PersoniumのWebDAVコレクション内に配備し、疑似Webサーバとしてアプリをデプロイする場合は、mode=localを指定することで、そのCellの特化した形で利用可能である（ローカルモード）。
 
+### Homeアプリから一般アプリ起動(ランチャー)の仕組み
+
+#### launch.json
+> TBD
+
+#### Schema認証済みTokenの取得
+> TBD
+
 ### 3. Unit管理クライアント 
 
 Unit管理クライアントはUnitレベルの操作（Cellの新規作成や削除などの管理操作）を実施するためのGUIである。現状以下のものが公開されている。
