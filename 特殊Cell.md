@@ -1,4 +1,4 @@
-Personiumにおいて、Cell は__Personal__ Data Store としての、ひと1人に対応するオブジェクトであることが原則となっているが、Personium のエコシステム上、特定の用途に特化したCellが用いられる。<br>
+Personiumにおいて、Cell は**Personal** Data Store としての、ひと1人に対応するオブジェクトであることが原則となっているが、Personium のエコシステム上、特定の用途に特化したCellが用いられる。<br>
 ここでは、以下の2分類（仮称）について説明する
 * [システム特化型](##システム特化型cell)
 * [用途特化型](##用途特化型Cell)
