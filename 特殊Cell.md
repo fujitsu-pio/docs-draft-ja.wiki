@@ -14,7 +14,7 @@ Unitの管理権限を持つトークン（Unit User Token）を発行するた�
 
 #### 条件
 * Personium のConfiguration FileでIssuerとして設定されている
-* Unit証明書の
+* Unit証明書内のCommon　NameのURLが一致している
 
 ### アプリケーション(App) Cell
 #### 機能
