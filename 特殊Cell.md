@@ -19,7 +19,7 @@ Unitの管理権限を持つトークン（Unit User Token）を発行するた�
 ### アプリケーション(App) Cell
 #### 機能
 * アプリの共通リソース（HTML・画像ファイルなど）を保持・公開する
-* Schema認証のためのClient ID/Client Secretを発行する
+* Schema認証のためのClient Secretを発行する（Client IDはこのCellのURL自体）
 
 #### 条件
 * OAuth2.0 におけるClient Secret(TransCell Token)を発行するためのAccount/Passwordが設定、あるいは動的発行が可能
