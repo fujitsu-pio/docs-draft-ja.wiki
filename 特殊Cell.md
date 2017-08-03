@@ -1,6 +1,6 @@
 Personiumにおいて、Cell は**Personal** Data Store としての、ひと1人に対応するオブジェクトであることが原則となっているが、Personium のエコシステム上、特定の用途に特化したCellが用いられる。<br>
 ここでは、以下の2分類（仮称）について説明する
-* [システム特化型Cell](#%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E7%89%B9%E5%8C%96%E5%9E%8Bcell)
+* [システムCell]()
  1. Unit Admin Cell
  1. アプリケーション(App) Cell
 * [用途特化型Cell](#%E7%94%A8%E9%80%94%E7%89%B9%E5%8C%96%E5%9E%8B)
@@ -8,7 +8,7 @@ Personiumにおいて、Cell は**Personal** Data Store としての、ひと1�
  1. モノCell
  1. 受動的主体(Passive User) Cell
 
-## システム特化型Cell
+## システムCell
 ### Unit Admin Cell
 Unitの管理権限を持つトークン（Unit User Token）を発行するためのCell
 
