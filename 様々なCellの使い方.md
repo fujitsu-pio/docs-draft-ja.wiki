@@ -1,9 +1,9 @@
-Personiumの特長に記載のとおり、Cell は**Personal** Data Store として個人のためのデータストアとしてのみならず、あらゆる人・モノ・組織などのためのデータストアとして利用できる。ここでは様々なCellの使い方について解説する。<br>
-まず以下の2分類（仮称）について説明する
+PersoniumのCell は**Personal** Data Store （個人のためのデータストア）としてのみならず、あらゆる人・モノ・組織などのためのデータストアとして利用できる。ここでは様々なCellの使い方について解説する。<br>
+
 * [システムCell](#%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0cell)
  1. Unit Admin Cell
- 1. アプリケーション(App) Cell
-* [用途特化型Cell](#%E7%94%A8%E9%80%94%E7%89%B9%E5%8C%96%E5%9E%8B)
+ 1. Schema(App) Cell
+* [用途別Cell](#%E7%94%A8%E9%80%94%E7%89%B9%E5%8C%96%E5%9E%8B)
  1. 組織Cell
  1. モノCell
  1. 受動的主体(Passive User) Cell
@@ -16,9 +16,11 @@ Unitの管理権限を持つトークン（Unit User Token）を発行するた�
 * Personium のConfiguration FileでIssuerとして設定されている
 * Unit証明書内のCommon　NameのURLが一致している
 
-### アプリケーション(App) Cell
+### Schema(App) Cell
 #### 機能
-* アプリの共通リソース（HTML・画像ファイルなど）を保持・公開する
+* Boxのデータ構造（Schema) を決定する主体としてのCellであるためSchema Cellと呼ぶが、多くの場合はアプリケーションソフトウェアのためのデータストアでもあるため、App Cellとも呼ぶ。
+* Cell内のアプリケーション毎のデータ領域であるBoxに対応する。
+* アプリの共通リソース（HTML・画像ファイルなど）を保持・公開する場所などとして使用することを推奨。
 * OAuth2.0 におけるClient認証の枠組みに対応するSchema認証のためのClient Secretを発行する（Client IDはこのCellのURL自体）
 
 #### 条件
