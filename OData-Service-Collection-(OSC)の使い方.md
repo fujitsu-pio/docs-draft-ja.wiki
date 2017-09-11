@@ -37,6 +37,14 @@ ODataのEntityTypeにはOpenTypeという考え方があります。これはス
 　
 DynamicPropertyはアジャイルな開発を支援するための機能で、例えばスキーマ定義としてEntityTypeだけを作成し、PropertyはすべてDynamicにしてしまうという使い方も可能です。
 
+### 現状Personiumの制限
+
+現状のPersoniumはスキーマ変更に関して多くの制限がありますのでご注意ください。
+
+* Propertyの更新はできません。
+* EntityType削除のためには紐づくPropertyをすべて削除する必要があります。
+* Property削除のためにはデータを空にする必要があります。
+
 ## アクセス制御
 
 OSC自体にACLを設定することはできますが、現時点のPersoniumでは内部の子リソースに対してのACL設定はできません。したがって例えばテーブルごとにアクセス権を変えるようなことはできません。
