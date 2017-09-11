@@ -37,7 +37,7 @@ ODataのEntityTypeにはOpenTypeという考え方があります。これはス
 　
 DynamicPropertyはアジャイルな開発を支援するための機能で、例えばスキーマ定義としてEntityTypeだけを作成し、PropertyはすべてDynamicにしてしまうという使い方も可能です。
 
-### 現状Personiumの制限
+### 現状の制限
 
 現状のPersoniumはスキーマ変更に関して多くの制限がありますのでご注意ください。
 
