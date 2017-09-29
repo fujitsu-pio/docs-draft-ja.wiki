@@ -8,14 +8,28 @@ Personium Engine は、簡単なサーバサイドロジックを登録しこれ
 
 上記3ステップの準備をすることで、指定パスでサーサイドロジックが走行するようになります。
 
-サーバサイドロジックはJSGI仕様に従った関数として定義します。関数内では一般的なJavaScriptロジック記述に加えて、PersoniumのAPI呼出を行うための関数群であるPersonium Engine Library (PEL) をはじめとするいくつかのグローバルオブジェクトが使用可能です。
+サーバサイドロジックはJSGI仕様に従った関数として定義します。関数内では一般的なJavaScriptロジック記述に加えて、PersoniumのAPI呼出を行うための関数群であるPersonium Engine Library をはじめとするいくつかのグローバルオブジェクトが使用可能です。
 
 ユニットの管理者はEngine Extensionをユニットに設定することでPELを拡張することもできます。具体的にはJava言語で特定の方法で書かれたロジックをjarファイルとしてユニットに設定することで、PEL内に新たなJavaScriptクラスを追加して使用可能とすることができます。
 
 ## Engine Service Collection
 
+Engine Service CollectionはBox内WebDAV空間の任意の場所に作成できる特殊Collectionです。ESCを作成すると内部に自動的に自動的に__src/というソース格納用のディレクトリが作成されます。
 
-## Personium Engine Library
+1. ESC内の__src/ ディレクトリへのJavaScriptファイル配置
+1. ESCへのPROPPATCHメソッド発行でルーティング設定（どのパスでどのロジックを走行させるかという設定）を実施
+1. ESCや親ディレクトリへのACLメソッド発行でexec権限を付与
+
+
+
+## Engine Script
+
+Engine ScriptはESCの中に登録するスクリプトです。現在JavaScriptのみをサポートしています。Engine ScriptはJSGI仕様に従った関数として定義します。関数内では一般的なJavaScriptロジック記述に加えて、PersoniumのAPI呼出を行うための関数群であるPersonium Engine Library をはじめとするいくつかのグローバルオブジェクトが使用可能です。
+
+## Engine Library
+
+Engine LibrayはEngine Scriptの中で使うことのできるライブラリで_pというグローバル変数からアクセスします。
+
 
 ## Engine Extension
 
