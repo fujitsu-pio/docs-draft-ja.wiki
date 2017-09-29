@@ -14,13 +14,11 @@ Personium Engine は、簡単なサーバサイドロジックを登録しこれ
 
 ## Engine Service Collection
 
-Engine Service CollectionはBox内WebDAV空間の任意の場所に作成できる特殊Collectionです。ESCを作成すると内部に自動的に自動的に__src/というソース格納用のディレクトリが作成されます。
+Engine Service CollectionはBox内WebDAV空間の任意の場所に作成できる特殊Collectionです。ESCはEngine Scriptの格納・管理と実行のためのエンドポイント提供という二つの役割を持っています。
 
-1. ESC内の__src/ ディレクトリへのJavaScriptファイル配置
-1. ESCへのPROPPATCHメソッド発行でルーティング設定（どのパスでどのロジックを走行させるかという設定）を実施
-1. ESCや親ディレクトリへのACLメソッド発行でexec権限を付与
+### Script Source Collection
 
-
+ESCを作成すると内部に自動的に自動的に__src/というソース格納用のCollectionディレクトリが作成されます。これがScript Source Collectionです。ここにJavaScriptで記述したEngine Scriptを格納します。このディレクトリには子ディレクトリを作成することはできずMOVEやDELETEができないといった点をのぞき通常のWebDAV Collectionと同じであり、ACL設定等を行うことができます。
 
 ## Engine Script
 
@@ -30,9 +28,16 @@ Engine ScriptはESCの中に登録するスクリプトです。現在JavaScript
 
 Engine LibrayはEngine Scriptの中で使うことのできるライブラリで_pというグローバル変数からアクセスします。
 
+### Sample
+
+
+### API Reference
+
+Engine Librayの詳細は以下のAPIリファレンスもご覧ください。
 
 ## Engine Extension
 
+Engine ExtensionはEngine Libraryを拡張するための機構です。指定の方法で定義されたJavaクラスをユニットに設定することでEngine Libraryの機能不足を補うことができます。Engine Extensionの導入はユニット管理者でないと行うことができません。
 
 
 
