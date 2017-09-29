@@ -24,12 +24,11 @@ ESCの作成はMKCOLメソッドを使って以下のように行います。ま
 
 ESCを作成すると内部に自動的に自動的に__src/というソース格納用のCollectionディレクトリが作成されます。これがScript Source Collectionです。ここにJavaScriptで記述したEngine Scriptを格納します。このディレクトリには子ディレクトリを作成することはできずMOVEやDELETEができないといった点をのぞき通常のWebDAV Collectionと同じであり、WebDAV操作によってEngine Scriptの登録・削除・更新を行います。
 
-### ロジックの実行
+### ロジック実行エンドポイント設定
 
+ESCにPROPPATCHメソッドを発行しプロパティを設定することによりロジック実行エンドポイントを設定できます。
 
-### Script Source Collection
-
-
+> 
 
 ## Engine Script
 
@@ -37,7 +36,8 @@ Engine ScriptはESCの中に登録するスクリプトです。現在JavaScript
 
 ## Engine Library
 
-Engine LibrayはEngine Scriptの中で使うことのできるライブラリで_pというグローバル変数からアクセスします。
+Engine LibrayはEngine Scriptの中で使うことのできるライブラリで_pというグローバル変数からアクセスします。自Cellの自Boxはもちろん、他Cellや他Boxへのアクセスもアクセスが許されていれば可能です。
+
 
 ### Sample
 
