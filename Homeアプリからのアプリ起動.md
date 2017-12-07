@@ -7,6 +7,11 @@ Personiumアプリには様々な形態がありますが、ここでは最も�
 
 ## アプリ起動時に渡されるパラメタ
 
+ホームアプリのアプリランチャは以下のURLを呼び出すことでアプリ起動を行います。
+
+`{AppUrl}#cell={cellUrl}&refresh_token={refreshToken}`
+
+
 ## アプリ起動後に行うべき処理
 
 1. Cell URLとRefresh Tokenを受け取る
