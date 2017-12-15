@@ -9,12 +9,12 @@ Personiumアプリには様々な形態がありますが、ここでは最も�
 
 ホームアプリのアプリランチャは以下のURLを呼び出すことでアプリ起動を行います。
 
-`{AppUrl}#cell={cellUrl}&refresh_token={refreshToken}`
+    {AppUrl}#cell={cellUrl}&refresh_token={refreshToken}
 
 例
 
-  myapp-custom-scheme://#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
-  https://some.server.example/my-app/#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
+    myapp-custom-scheme://#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
+    https://some.server.example/my-app/#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
 
 ## アプリ起動後に行うべき処理
 
