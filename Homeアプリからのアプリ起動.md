@@ -12,6 +12,7 @@ Personiumアプリには様々な形態がありますが、ここでは最も�
     {AppUrl}#cell={cellUrl}&refresh_token={refreshToken}
 
 例
+
     myapp-custom-scheme://#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
     https://some.svr.example/my-app/index.html#cell=https://pds.personium.example/john.doe/&refresh_token=RA~egJ....FQ
 
@@ -32,10 +33,24 @@ Personiumアプリには様々な形態がありますが、ここでは最も�
 
 ### アプリ認証トークンを取得する
 
-{未稿}
+アプリCellのTokenエンドポイントに対して、アプリのID/パスワードを送ることで取得できます。 
+具体的には以下のような情報をPOSTします。 
+
+    grant_type=password&p_target={ユーザCell URL}&username={アプリID}&password={アプリパスワード} 
+
+この時の応答JSONの"access_token"項目が「アプリ認証トークン」です。
+
+参考： https://personium.github.io/ja/apiref/1.5.6/293_OAuth2_Token_Endpoint.html
+
 
 ### アクセストークンを受け取る
-{未稿}
+
+ユーザCellに対する あなたのAppとしてのアクセストークンを受け取るため、今度は、
+ユーザCellのTokenエンドポイントに対して、以下の情報をPOSTします。
+
+    grant_type=refresh&refresh_token={refreshToken}&client_id={アプリCellURL}&client_secret={アプリ認証トークン}
+
+ここで返ってくるレスポンスJSONの中の"access_token"項目が、対象ユーザCellに対するあなたのアプリのためのアクセストークンです。
 
 ### BoxのURLを取得する
 {未稿}
