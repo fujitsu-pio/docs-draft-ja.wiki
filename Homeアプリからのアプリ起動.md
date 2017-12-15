@@ -13,7 +13,8 @@ Personiumアプリには様々な形態がありますが、ここでは最も�
 
 例
 
-  healthcare-app://#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
+  myapp-custom-scheme://#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
+  https://some.server.example/my-app/#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
 
 ## アプリ起動後に行うべき処理
 
