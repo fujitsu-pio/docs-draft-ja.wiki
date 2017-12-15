@@ -11,11 +11,26 @@ Personiumアプリには様々な形態がありますが、ここでは最も�
 
 `{AppUrl}#cell={cellUrl}&refresh_token={refreshToken}`
 
+例
+
+  healthcare-app://#cell=https://demo.personium.io/john.doe/&refresh_token=RA~egJWZ....FQ
 
 ## アプリ起動後に行うべき処理
 
 1. Cell URLとRefresh Tokenを受け取る
-2. アプリ認証トークンを取得する。
-3. アクセストークンを受け取る。
-4. BoxのURLを取得する。
-5. Box配下の各種リソースにアクセスする。
+1. アプリ認証トークンを取得する。
+1. アクセストークンを受け取る。
+1. BoxのURLを取得する。
+1. Box配下の各種リソースにアクセスする。
+
+### Cell URLとRefresh Tokenを受け取る
+
+この部分はアプリケーションの実装手段(Androidアプリ、HTML5アプリ、iOSアプリ, etc.)や実装言語によります。
+一般的にカスタムスキームURIで起動されたアプリは自分がどのようなURLで起動されたかを取得可能です。まず、それぞれの実装において起動URLを取得してください。
+
+次に取得できた起動URLから#以下をパースして、cell, refresh_tokenパラメタを取得してください。
+
+### アプリ認証トークンを取得する
+
+
+
