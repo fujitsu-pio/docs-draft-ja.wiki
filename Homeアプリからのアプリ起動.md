@@ -53,9 +53,20 @@ Personiumアプリには様々な形態がありますが、ここでは最も�
 ここで返ってくるレスポンスJSONの中の"access_token"項目が、対象ユーザCellに対するあなたのアプリのためのアクセストークンです。
 
 ### BoxのURLを取得する
-{未稿}
+
+以下のAPIを使って、対象ユーザCell上のあなたのアプリのための領域であるBoxのURLを取得します。
+
+参考: https://personium.github.io/ja/apiref/1.5.6/304_Get_Box_URL.html
+
+この際、Authorizationヘッダで取得したアクセストークンを指定するようにしてください。
+
+    Authorization: Bearer {access_token}
+
+これにより、どこのURLをルートとしてデータアクセスすればよいかがわかります。
 
 ### Box配下の各種リソースにアクセスする
-{未稿}
+
+アプリ開発者である貴方は、対象ユーザCell上のあなたのアプリのためのBox配下の構造については知っているはずです。
+データアクセスのためのBoxレベルAPI (WebDAV, OData)を用いて、Box配下の各種リソースにアクセスしてください。
 
 
