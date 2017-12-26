@@ -104,15 +104,17 @@ Cellの管理権限相当の操作はCellレベルAPIで
 > TBD
 
 #### Schema認証済みTokenの取得
-> TBD
+[Schema認証](schema_auth.md)を参照してください。  
 
 ### 3. Unit管理クライアント 
 
 Unit管理クライアントはUnitレベルの操作（Cellの新規作成や削除などの管理操作）を実施するためのGUIである。現状以下のものが公開されている。
 
-1. [UnitManager](https://github.com/personium/unit-manager)
-1. [Cell作成クライアント（app-sample-unitadmin）](https://github.com/fujitsu-pio/app-sample-unitadmin)
-1.  (参考)[PCUI](https://github.com/personium/pcui)
+1. [UnitManager](https://github.com/personium/app-uc-unit-manager/blob/master/README_ja.md)  
+[![Unit/Cell Manager YouTube](https://i.ytimg.com/vi/d1_pET0M-YA/1.jpg?time=1514263611186)](https://youtu.be/d1_pET0M-YA)  
+1. [Cell作成クライアント](https://github.com/personium/app-uc-cell-creator-wizard)  
+[![Cell Creator Wizard YouTube](https://i.ytimg.com/vi/M4cYLFYRyEk/1.jpg)](https://youtu.be/M4cYLFYRyEk)  
+1.  (参考)[PCUI](https://github.com/personium/pcui)  
 
 これらはUnit管理権限を持つ特別なToken(Personium Serverで定義されたUnitAdmin Cellで発行可能)を使用するため、ログイン時にはそれらを取得するための情報(以下4つ)を何らかの形でインプットする必要がある。<br>
 
@@ -125,4 +127,4 @@ Unit管理クライアントはUnitレベルの操作（Cellの新規作成や�
 #### デプロイ方法
 
 UnitManagerに関しては、Homeアプリと同様に、一般的なWebサーバにデプロイすることで使用可能である。<br>
-> Electronフレームワークを用いてネイティブ化することも検討中
+> [Electron](https://electronjs.org/)フレームワークを用いてネイティブ化することも検討中
