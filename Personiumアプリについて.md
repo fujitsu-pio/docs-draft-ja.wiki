@@ -1,60 +1,113 @@
-> Personiumアプリ規約はあまり明文化されておらず、新たにアプリ開発に取り組むディベロッパーに対する障壁となっているため、まずはこのWikiにおいてドラフトのドラフトとして、体裁等はさておき情報公開のために記述していくこととする。<br>
-## Personiumアプリについて
+> Personiumアプリ規約はあまり明文化されておらず、新たにアプリ開発に取り組むディベロッパーに対する障壁となっているため、まずはこのWikiにおいてドラフトのドラフトとして、体裁等はさておき情報公開のために記述していくこととする。  
+## Personiumアプリについて  
 
-Personiumのインターフェースは基本的にREST APIのみでありGUIを持たない実装となっている。<br>
-とはいえ、エンドユーザーが利用するためにGUIは必須であるので、PersoniumプロジェクトではサンプルとなるGUI実装を公開している。<br>
-公開しているサンプルを用いて、アプリディベロッパーによって自由に開発することが可能である。<br>
+Personiumのインターフェースは基本的にREST APIのみでありGUIを持たない実装となっている。  
+とはいえ、エンドユーザーが利用するためにGUIは必須であるので、PersoniumプロジェクトではサンプルとなるGUI実装を公開している。  
 
-ただし、Personiumアプリにおいて注意すべきことは、Openなエコシステムとして多くのプレーヤーにアプリ開発を参入してもらうことを想定し、ある程度の規約が存在することである。（その点についてはWebにおける各種プロトコルや、AndroidなどのMobile OSと同様である）<br>
+公開しているサンプルを用いて、アプリディベロッパーによって自由に開発することが可能である。  
+
+ただし、Personiumアプリにおいて注意すべきことは、Openなエコシステムとして多くのプレーヤーにアプリ開発を参入してもらうことを想定し、ある程度の規約が存在することである。（その点についてはWebにおける各種プロトコルや、AndroidなどのMobile OSと同様である）  
 
 ![Diagram](https://github.com/personium/Hands-on-Demo/blob/master/doc/app_overview.png)  
 
-### 挙動イメージ
+### 挙動イメージ  
+[YouTube動画](https://www.youtube.com/watch?v=qlq0xM5TGiw&index=3&list=PLZDdjLhDam_SvjUZ5hN7I70KubzMEy3AX)  
 
-[YouTube動画](https://www.youtube.com/watch?v=qlq0xM5TGiw&index=3&list=PLZDdjLhDam_SvjUZ5hN7I70KubzMEy3AX)
-### アプリの種類
-Personiumでは、使用するAPIの権限レベルに応じて、大きく以下の3種類のGUIに分類される<br>
+### アプリの種類  
+Personiumでは、使用するAPIの権限レベルに応じて、大きく以下の3種類のGUIに分類される。APIの分類についての詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。  
 
-1. [一般アプリ](#1-%E4%B8%80%E8%88%AC%E3%82%A2%E3%83%97%E3%83%AA)
-1. [Cell管理クライアント（Homeアプリ）](#2-cell%E7%AE%A1%E7%90%86%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88home%E3%82%A2%E3%83%97%E3%83%AA)
-1. [Unit管理クライアント](#3-unit%E7%AE%A1%E7%90%86%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88)
+1. [一般アプリ](#1-%E4%B8%80%E8%88%AC%E3%82%A2%E3%83%97%E3%83%AA)  
+1. [Cell管理クライアント（Homeアプリ）](#2-cell%E7%AE%A1%E7%90%86%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88home%E3%82%A2%E3%83%97%E3%83%AA)  
+1. [Unit管理クライアント](#3-unit%E7%AE%A1%E7%90%86%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88)  
 
-APIの分類についての詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
-以降はこれらのそれぞれについて、定義やデプロイ方法を記載する。
+以降はこれらのそれぞれについて、定義やデプロイ方法を記載する。  
 
-### 1. 一般アプリ 
+### 1. 一般アプリ  
+一般アプリは、個人の所有するPDS（Cell）内の、アプリ毎の特定領域（Box）に対してのみデータの操作が可能なGUIである。  
+対象となるデータは、アプリ提供者が実際に行っている（Webなどの）各サービスに特化したものが想定される。  
+通常のアプリディベロッパーは、この一般アプリの枠組みでアプリを開発し、Personium Cell の所有者にインストールしてもらうことで、Personiumプラットフォーム上で自身のサービスを展開できる。  
 
-一般アプリは、個人の所有するPDS（Cell）内の、アプリ毎の特定領域（Box）に対してのみデータの操作が可能なGUIである。<br>
-対象となるデータは、アプリ提供者が実際に行っている（Webなどの）各サービスに特化したものが想定される。
-通常のアプリディベロッパーは、この一般アプリの枠組みでアプリを開発し、Personium Cell の所有者にインストールしてもらうことで、Personiumプラットフォーム上で自身のサービスを展開できる。
+#### メリット  
+Personiumアプリの枠組みを利用してサービスアプリケーションを利用・提供するメリットは以下である。  
 
-#### メリット
-Personiumアプリの枠組みを利用してサービスアプリケーションを利用・提供するメリットは以下である。
+* ユーザー：自身のPDS(Personium Cell)内にデータを一元的に保持しつつ、様々なWebサービスを利用することが可能である。サービス提供者に提供するデータ範囲も規定でき、さらにサービサーによる情報漏洩のリスクを軽減できる。  
+* サービス提供者：パーソナルデータはユーザー自身のPersonium Cellにあるため、最低限のデータ管理を行う程度で済む（漏洩リスク軽減）。また、ユーザーがPDSに一元管理している、サービスとは本来関係ないデータに対して参照アクセス依頼をかけることができ、ユーザーから承認さえされればデータを閲覧することも可能となる（マーケット調査やアンケート機能の代替）  
 
-* ユーザー：自身のPDS(Personium Cell)内にデータを一元的に保持しつつ、様々なWebサービスを利用することが可能である。サービス提供者に提供するデータ範囲も規定でき、さらにサービサーによる情報漏洩のリスクを軽減できる。
-* サービス提供者：パーソナルデータはユーザー自身のPersonium Cellにあるため、最低限のデータ管理を行う程度で済む（漏洩リスク軽減）。また、ユーザーがPDSに一元管理している、サービスとは本来関係ないデータに対して参照アクセス依頼をかけることができ、ユーザーから承認さえされればデータを閲覧することも可能となる（マーケット調査やアンケート機能の代替）
+##### 実装例  
+* [MｙBoard](https://github.com/fujitsu-pio/myboard-app)（ミニマム実装）  
+* [カロリースマイル連携](https://github.com/fujitsu-pio/calorie-smile-app)  
+* [個人データ仲介モデル（わかば市情報バンク）](https://github.com/fujitsu-pio/wakaba-user-app)  
+etc  
 
-##### 実装例
+##### フォルダ構造  
+GitHubで公開している各種アプリのフォルダ構成は一定のルールでリソースを格納されており、このリソースをPersoniumのCell（**アプリCell**）にデプロイすることで、ユーザーがBarfileをインストールし、アプリを利用することが可能となる。  
+> アプリCellは通常の「人」に対応しない、「アプリ」というオブジェクトに対応する特殊なCellの一つである。  
 
-* [MｙBoard](https://github.com/fujitsu-pio/myboard-app)（ミニマム実装）
-* [カロリースマイル連携](https://github.com/fujitsu-pio/calorie-smile-app)
-* [個人データ仲介モデル（わかば市情報バンク）](https://github.com/fujitsu-pio/wakaba-user-app)
-<br>etc
+    │  launch.json
+    │  profile.json
+    │  relations.json
+    │  roles.json
+    │  
+    ├─bar
+    │  └─00_meta
+    │          00_manifest.json
+    │          90_rootprops.xml
+    │          
+    ├─doc
+    │      
+    ├─icon
+    │      
+    ├─locales
+    │  ├─en
+    │  │      profile.json
+    │  │      
+    │  └─ja
+    │          profile.json
+    │          
+    └─src
+        └─html
+            │  app.html
+            │  
+            ├─css
+            │      common.css
+            │      
+            ├─Engine
+            │      getAppAuthToken.js
+            │      
+            ├─img
+            │      github.png
+            │      
+            ├─js
+            │      app.js
+            │      common.js
+            │      common_personium.js
+            │      
+            └─locales
+                ├─en
+                │      common.json
+                │      glossary.json
+                │      
+                └─ja
+                        common.json
+                        glossary.json
 
-##### フォルダ構造
-
-GitHubで公開している各種アプリのアプリリソースは、フォルダ構成は一定のルールで格納されており、このアプリリソースをPersoniumのCell（**アプリCell**）にデプロイすることで、ユーザーがインストールし、利用することが可能となる。<br>
-> アプリCellは通常の「人」に対応しない、「アプリ」というオブジェクトに対応する特殊なCellの一つである。
-
-以下にGitHubで公開しているアプリリソースの構造と、デプロイ方法をまとめる。<br>
+以下にGitHubで公開しているアプリリソースの構造と、デプロイ方法をまとめる。  
 
 |#|フォルダ、ファイル|用途|
 |:--|:-------|:---|
-|1|bar     |各ユーザーの[box内にデータ構造を展開するarchiveファイル](https://personium.github.io/ja/user_guide/006_Box_install.html)のソース。.bar形式にZip圧縮してデプロイする（[barファイル詳細](https://personium.github.io/ja/apiref/1.5.2/301_Bar_File.html)）|
+|1|bar     |各ユーザーの[box内にデータ構造を展開するarchiveファイル](https://personium.github.io/ja/user_guide/006_Box_install.html)のソース。.bar形式にZip圧縮してデプロイする（[barファイル詳細](https://github.com/personium/api-references/blob/master/api/ja/301_Bar_File.md)）|
 |2|icon    |Homeアプリ内で表示されるicon|
-|3|src     |アプリ共通リソース。直接アクセスする|
-|4|profile.json|アプリの概要を記載したドキュメント。インストール画面で表示|
-|5|launch.json|アプリの起動URIを記述したドキュメント。URLスキームをカスタムすることにより、ネイティブアプリを起動することが可能となる予定|
+|3|launch.json|アプリの起動URIを記述したドキュメント。<br>URLスキームをカスタムすることにより、ネイティブアプリを起動することが可能となる予定。|
+|4||アプリのDefaultファイル|
+||profile.json|アプリの概要を記載したドキュメント。<br>インストール画面で表示。|
+||relations.json|アプリで定義したRelationの表示名・説明・アイコンを記載したドキュメント。<br>Relationを定義していないの場合、[JSONファイルに空のHash](https://github.com/personium/template-app-cell/blob/master/relations.json)を記載して置いてください。|
+||roles.json|アプリで定義したRoleの表示名・説明・アイコンを記載したドキュメント。<br>Roleを定義していないの場合、[JSONファイルに空のHash](https://github.com/personium/template-app-cell/blob/master/roles.json)を記載して置いてください。|
+|5||アプリの多言語対応向けファイル|
+||locales/en/*.json|英語版のファイル|
+| |locales/ja/*.json|日本語版のファイル|
+|6|src/android|Androidアプリソース。|
+|7|src/html|一般もしくはMobile browser向けアプリソース。直接アクセスする|
+|8|src/ios|iOSアプリソース。|
 
 ##### Schema認証（アプリ認証）
 
