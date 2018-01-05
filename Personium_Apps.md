@@ -18,9 +18,9 @@ However, Personium App developer should note that other Personium App developers
 ## Types of Personium App  
 In Personium, GUI types are categorized according to the level of permission of APIs. There are basically 3 types of GUI.  
 
-1. [General Apps](#1. General Apps)
-1. [Cell Management Client (HomeApp)](#2. Cell Management Client (HomeApp))
-1. [Unit Management Clients](#3. Unit Management Clients)
+1. [General Apps](#1-general-apps)
+1. [Cell Management Client (HomeApp)](#2-cell-management-client-homeapp)
+1. [Unit Management Clients](#3-unit-management-clients)
 
 APIの分類についての詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
 以降はこれらのそれぞれについて、定義やデプロイ方法を記載する。
