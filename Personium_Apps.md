@@ -4,7 +4,7 @@ Personium interface is basically REST API based and does not provide any GUI too
 
 Personium Project has implemented several sample GUI tools to demonstrate the functions of Personium. App developers are free to modify the published sample GUI tools.  
 
-ただし、Personiumアプリにおいて注意すべきことは、Openなエコシステムとして多くのプレーヤーにアプリ開発を参入してもらうことを想定し、ある程度の規約が存在することである。（その点についてはWebにおける各種プロトコルや、AndroidなどのMobile OSと同様である）<br>
+However, Personium App developer should note that other Personium App developers are involved in this open ecosystem. Therefore, it is inevitable that all of us should follow certain basic developer guidelines (Likewise for any other OSS communities).  
 
 ![Diagram](https://github.com/personium/Hands-on-Demo/blob/master/doc/app_overview.png)  
 
@@ -16,11 +16,11 @@ Personium Project has implemented several sample GUI tools to demonstrate the fu
 [![Data ACL Management](https://i.ytimg.com/vi/indyfGp4KJQ/2.jpg?time=1514274599855)](https://youtu.be/indyfGp4KJQ)  
 
 ## Types of Personium App  
-Personiumでは、使用するAPIの権限レベルに応じて、大きく以下の3種類のGUIに分類される<br>
+In Personium, GUI types are categorized according to the level of permission of APIs. There are basically 3 types of GUI.  
 
-1. [一般アプリ](#1-%E4%B8%80%E8%88%AC%E3%82%A2%E3%83%97%E3%83%AA)
-1. [Cell管理クライアント（Homeアプリ）](#2-cell%E7%AE%A1%E7%90%86%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88home%E3%82%A2%E3%83%97%E3%83%AA)
-1. [Unit管理クライアント](#3-unit%E7%AE%A1%E7%90%86%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88)
+1. [General Apps](#1. General Apps)
+1. [Cell Management Client (HomeApp)](#2. Cell Management Client (HomeApp))
+1. [Unit Management Clients](#3. Unit Management Clients)
 
 APIの分類についての詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
 以降はこれらのそれぞれについて、定義やデプロイ方法を記載する。
@@ -69,7 +69,7 @@ Schema認証とは、リソースにアクセスする主体が、個人のCell�
 > 今後、このSchema認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
 
 
-### 2. Cell管理クライアント（Homeアプリ）
+### 2. Cell Management Client (HomeApp)  
 
 Cell管理クライアントは、Cellの所有者であるユーザーがCellの管理権限相当の操作を行うためのGUIのことを指す。
 Cellの管理権限相当の操作はCellレベルAPIで
