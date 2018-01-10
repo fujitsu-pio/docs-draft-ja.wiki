@@ -16,22 +16,25 @@ However, Personium App developer should note that other Personium App developers
 [![Data ACL Management](https://i.ytimg.com/vi/indyfGp4KJQ/2.jpg?time=1514274599855)](https://youtu.be/indyfGp4KJQ)  
 
 ## Types of Personium App  
-In Personium, GUI types are categorized according to the level of permission of APIs. There are basically 3 types of GUI. For details on how APIs are categorized, please refer to the [Personium Concepts](../user_guide/001_Personium_Concepts.md).  
+In Personium, App is categorized according to the level of permission of APIs the App can use. There are basically 3 types of Apps. For details on how APIs are categorized, please refer to the [Personium Concepts](../user_guide/001_Personium_Concepts.md).  
 
 1. [General Apps](#1-general-apps)
-1. [Cell Management Client (HomeApp)](#2-cell-management-client-homeapp)
+1. [Cell Management Clients](#2-cell-management-clients)
 1. [Unit Management Clients](#3-unit-management-clients)
 
 In the following sections, definitions and deployment procedures for the above GUI types will be explained.  
 
-### 1. General Apps 
+### 1. General Apps  
+General App is a Box level GUI that can perform operation on data contained in a dedicated Box which is only accessible to the corresponding App.  
 
-一般アプリは、個人の所有するPDS（Cell）内の、アプリ毎の特定領域（Box）に対してのみデータの操作が可能なGUIである。<br>
-対象となるデータは、アプリ提供者が実際に行っている（Webなどの）各サービスに特化したものが想定される。
-通常のアプリディベロッパーは、この一般アプリの枠組みでアプリを開発し、Personium Cell の所有者にインストールしてもらうことで、Personiumプラットフォーム上で自身のサービスを展開できる。
+App developer designs what kind of data (files, DB, etc.) must be installed onto the user's Cell to provide services on the Personium Platform.  
+Most App developers implements Apps in this category.  
 
-#### メリット
-Personiumアプリの枠組みを利用してサービスアプリケーションを利用・提供するメリットは以下である。
+#### Merits  
+Both App provider and users can benefit from this situation.  
+
+* App user (data subject): All data is contained in the App user's PDS (Personium Cell) while a variety of services can be used.  
+Moreover, the user can reduce the risk of information leakage by customizing the access control configurations of the data provided to the service provider.  
 
 * ユーザー：自身のPDS(Personium Cell)内にデータを一元的に保持しつつ、様々なWebサービスを利用することが可能である。サービス提供者に提供するデータ範囲も規定でき、さらにサービサーによる情報漏洩のリスクを軽減できる。
 * サービス提供者：パーソナルデータはユーザー自身のPersonium Cellにあるため、最低限のデータ管理を行う程度で済む（漏洩リスク軽減）。また、ユーザーがPDSに一元管理している、サービスとは本来関係ないデータに対して参照アクセス依頼をかけることができ、ユーザーから承認さえされればデータを閲覧することも可能となる（マーケット調査やアンケート機能の代替）
@@ -129,7 +132,7 @@ Schema認証とは、リソースにアクセスする主体が、個人のCell�
 > 今後、このSchema認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
 
 
-### 2. Cell Management Client (HomeApp)  
+### 2. Cell Management Clients  
 
 Cell管理クライアントは、Cellの所有者であるユーザーがCellの管理権限相当の操作を行うためのGUIのことを指す。
 Cellの管理権限相当の操作はCellレベルAPIで
