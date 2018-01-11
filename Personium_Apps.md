@@ -42,21 +42,24 @@ Both App users and developers can benefit from this arrangement.
     * The App developer can ask for permission to access data which is created by other Apps.  
     > An easy way to conduct marketing research or survey.
 
-##### Examples  
+#### Examples  
 All source codes are available on GitHub.  
 
 * [Minimal App](https://github.com/personium/template-app-cell) - Personium's Hello World App  
 * [MyBoard](https://github.com/fujitsu-pio/myboard-app) - Provide data access control using Role only  
-	* Demo available on YouTube  
-	[![MyBoard on YouTube](https://i.ytimg.com/vi/X_djQih94tU/1.jpg)](https://youtu.be/X_djQih94tU)  
+    * Demo available on YouTube  
+    [![MyBoard on YouTube](https://i.ytimg.com/vi/X_djQih94tU/1.jpg)](https://youtu.be/X_djQih94tU)  
 * [Calorie Smile Sync](https://github.com/fujitsu-pio/calorie-smile-app) - Synchronize data from another Web service and provide data access control using Relation and Role  
 * [Personal Data Brokering (Wakaba Municipal Information Bank)](https://github.com/fujitsu-pio/wakaba-user-app)  
 etc  
 
-##### Folder structure  
-The following is the folder structure of the simplest App. [Calorie Smile Sync](https://github.com/fujitsu-pio/calorie-smile-app) has a more complicated bar folder.  
+#### How to deploy an App and provide service  
+In this section, we will explain the basic rules and recommendations on setting up an repository. By following these rules and recommendations, it makes deploying the Personium App on Personium Cell easier.  
+> A [simple example](https://github.com/personium/template-app-cell) is available.  
 
-We will explain the basic rules and recommendations in this section.  
+##### Folder structure  
+The following diagram shows the folder structure of a very simple Personium App.   
+> [Calorie Smile Sync](https://github.com/fujitsu-pio/calorie-smile-app) has a more complicated bar folder.  
 
     │  launch.json
     │  profile.json
@@ -106,30 +109,25 @@ We will explain the basic rules and recommendations in this section.
                         common.json
                         glossary.json
 
-GitHubで公開している各種アプリのアプリリソースは、フォルダ構成は一定のルールで格納されており、このアプリリソースをPersoniumのCell（**アプリCell**）にデプロイすることで、ユーザーがインストールし、利用することが可能となる。<br>
-> アプリCellは通常の「人」に対応しない、「アプリ」というオブジェクトに対応する特殊なCellの一つである。
-
-以下にGitHubで公開しているアプリリソースの構造と、デプロイ方法をまとめる。<br>
-
-|#|フォルダ、ファイル|用途|
+##### Explanation and deployment procedures    
+|#|Resource (Folder/File)|Description|
 |:--|:-------|:---|
-|1|bar     |各ユーザーの[box内にデータ構造を展開するarchiveファイル](../user_guide/006_Box_install.md)のソース。.bar形式にZip圧縮してデプロイする（[barファイル詳細](https://github.com/personium/api-references/blob/master/api/en/301_Bar_File.md)）|
-|2|icon    |Homeアプリ内で表示されるicon|
-|3|launch.json|アプリの起動URIを記述したドキュメント。URLスキームをカスタムすることにより、ネイティブアプリを起動することが可能となる予定|
-|4||アプリのDefaultファイル|
-||profile.json|アプリのDefault言語アプリの概要を記載したドキュメント。インストール画面で表示|
-||relations.json|アプリで定義したRelationの表示名・説明・アイコン（Default言語向け）を記載したドキュメント。<br>Relationを定義していないの場合、[JSONファイルに空のHash](https://github.com/personium/template-app-cell/blob/master/relations.json)を記載して置いてください。|
-||roles.json|アプリで定義したRoleの表示名・説明・アイコン（Default言語向け）を記載したドキュメント。<br>Roleを定義していないの場合、[JSONファイルに空のHash](https://github.com/personium/template-app-cell/blob/master/roles.json)を記載して置いてください。|
-|5||アプリの多言語対応向けファイル|
-||locales/en/*.json|英語版のファイル|
-| |locales/ja/*.json|日本語版のファイル|
-|6|src/android|Androidアプリソース。|
-|7|src/html|一般もしくはMobile browser向けアプリソース。直接アクセスする|
-|8|src/ios|iOSアプリソース。|
+|1|bar     |Contains [definitions and contents](../user_guide/006_Box_install.md) needed to create a [BAR file](https://github.com/personium/api-references/blob/master/api/en/301_Bar_File.md) which will be installed as Box onto the user's Cell. Compress (zip) this folder and name the compressed file with a ".bar" extension.|
+|2|icon    |Icon to be displayed in HomeApp.|
+|3|launch.json|Contains information used by the HomeApp to lauch the app. [Sample file](https://github.com/personium/template-app-cell/blob/master/launch.json) has entry that allow launching native App (Android/iOS) which will be supported in the near future.|
+|4||Defaults to be used when the App developer decides not to provide multilingual support.|
+||profile.json|Contains information (Name/Description/Images, etc.) about the App. ([Sample file](https://github.com/personium/template-app-cell/blob/master/profile.json))|
+||relations.json|Contains display name, description and image of the relation(s) defined by the App. <br>If relation is not defined, write a [JSON file with an empty hash](https://github.com/personium/template-app-cell/blob/master/relations.json).|
+||roles.json|Contains display name, description and image of the role(s) defined by the App.<br>If role is not defined, write a [JSON file with an empty hash](https://github.com/personium/template-app-cell/blob/master/roles.json).<br>If role is defined, write necessary information. ([Sample file](https://github.com/personium/app-myboard/blob/master/roles.json))|
+|5||Multilingual files of the App|
+||locales/en/*.json|English version|
+| |locales/ja/*.json|Japanese version. ([Sample file](https://github.com/personium/template-app-cell/blob/master/locales/ja/profile.json))|
+|6|src/android|Source codes for Android App.|
+|7|src/html|Source codes for mobile browser App. Usually can be deployed on a Web server.|
+|8|src/ios|Source codes for iOS App.|
 
-##### Schema認証（アプリ認証）
-
-Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない。<br>
+##### App authentication  
+Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない。  
 Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](https://personium.github.io/ja/app-developer/schema_auth.html)を参照されたい。<br>
 開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはSchema認証後トークンを別途取得する必要がある。
 
@@ -165,7 +163,7 @@ Cellの管理権限相当の操作はCellレベルAPIで
 
  [Homeアプリ](http://personium.io/demo/home-app/box-resources/ja/login.html?mode=global)
 
-#### デプロイ方法
+#### How to deploy  
 
 サンプルHomeアプリの関しては、現状の実装においては特別なCellに置く必要は無く、一般的なWebサーバにデプロイすることで使用可能である。
 その場合は、URLクエリにてmode=globalを設定し、続いてtarget=[CellURL]を指定することで、ログイン対象Cellを指定することができる。
@@ -175,8 +173,9 @@ Cellの管理権限相当の操作はCellレベルAPIで
 #### launch.json  
 > TBD
 
-#### How to get schema authenticated token  
-Please refer to [Schema authentication](schema_auth.md).  
+#### How to get App authenticated token  
+Please refer to [App authentication](schema_auth.md).  
+Source codes based example is available [here](https://github.com/personium/app-myboard/blob/master/src/html/js/common.js#L360).  
 
 ### 3. Unit Management Clients  
 Unit management clients are Unit level management tools that helps you manage Personium cell(s).

@@ -34,7 +34,10 @@ Personiumアプリの枠組みを利用してサービスアプリケーショ�
 * サービス提供者：パーソナルデータはユーザー自身のPersonium Cellにあるため、最低限のデータ管理を行う程度で済む（漏洩リスク軽減）。また、ユーザーがPDSに一元管理している、サービスとは本来関係ないデータに対して参照アクセス依頼をかけることができ、ユーザーから承認さえされればデータを閲覧することも可能となる（マーケット調査やアンケート機能の代替）  
 
 ##### 実装例  
+* [Minimal App](https://github.com/personium/template-app-cell) - PersoniumのHello World アプリ  
 * [MｙBoard](https://github.com/fujitsu-pio/myboard-app)（ミニマム実装）  
+    * Demo available on YouTube  
+        [![MyBoard on YouTube](https://i.ytimg.com/vi/X_djQih94tU/1.jpg)](https://youtu.be/X_djQih94tU)  
 * [カロリースマイル連携](https://github.com/fujitsu-pio/calorie-smile-app)  
 * [個人データ仲介モデル（わかば市情報バンク）](https://github.com/fujitsu-pio/wakaba-user-app)  
 etc  
@@ -109,15 +112,13 @@ GitHubで公開している各種アプリのフォルダ構成は一定のル�
 |7|src/html|一般もしくはMobile browser向けアプリソース。直接アクセスする|
 |8|src/ios|iOSアプリソース。|
 
-##### Schema認証（アプリ認証）
+##### アプリ認証  
+Personiumのアプリエコシステムにおいて、PDSに対する不正なアクセスを試みるフィッシングアプリからの防衛を考慮する必要があります。アプリが定義するBoxにはアプリ認証による保護を有効にすべきです。  
 
-Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない。<br>
-Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](https://personium.github.io/ja/app-developer/schema_auth.html)を参照されたい。<br>
-開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはSchema認証後トークンを別途取得する必要がある。
+アプリ認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関してはここを参照されたい。  
 
-> 補足:
-> 今後、このSchema認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
-
+開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはアプリ認証後トークンを別途取得する必要がある。  
+> 補足: 今後、アプリ認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
 
 ### 2. Cell管理クライアント（Homeアプリ）
 
@@ -158,8 +159,8 @@ Cellの管理権限相当の操作はCellレベルAPIで
 #### launch.json
 > TBD
 
-#### Schema認証済みTokenの取得
-[Schema認証](schema_auth.md)を参照してください。  
+#### アクセス制限されたBoxのaccess tokenの取得  
+[アプリ認証](schema_auth.md)を参照してください。  
 
 ### 3. Unit管理クライアント 
 
