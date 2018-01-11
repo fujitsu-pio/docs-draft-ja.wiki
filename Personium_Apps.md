@@ -31,13 +31,16 @@ App developer designs what kind of data (files, DB, etc.) must be installed onto
 Most App developers implements Apps in this category.  
 
 #### Merits  
-Both App provider and users can benefit from this situation.  
+Both App users and developers can benefit from this arrangement.  
 
-* App user (data subject): All data is contained in the App user's PDS (Personium Cell) while a variety of services can be used.  
-Moreover, the user can reduce the risk of information leakage by customizing the access control configurations of the data provided to the service provider.  
+* **App user (data subject)**  
+    * All data is contained in the App user's PDS (Personium Cell) while a variety of services can be used.  
+    * The user can reduce the risk of information leakage by customizing the access control configurations of the data provided to the service provider.  
 
-* ユーザー：自身のPDS(Personium Cell)内にデータを一元的に保持しつつ、様々なWebサービスを利用することが可能である。サービス提供者に提供するデータ範囲も規定でき、さらにサービサーによる情報漏洩のリスクを軽減できる。
-* サービス提供者：パーソナルデータはユーザー自身のPersonium Cellにあるため、最低限のデータ管理を行う程度で済む（漏洩リスク軽減）。また、ユーザーがPDSに一元管理している、サービスとは本来関係ないデータに対して参照アクセス依頼をかけることができ、ユーザーから承認さえされればデータを閲覧することも可能となる（マーケット調査やアンケート機能の代替）
+* **App developer (service provider)**  
+    * Since data management and access control are already performed by the App user, the App developer only need to provide minimal data management on the service side.  
+    * The App developer can ask for permission to access data which is created by other Apps.  
+    > An easy way to conduct marketing research or survey.
 
 ##### Examples  
 All source codes are available on GitHub.  
@@ -51,7 +54,9 @@ All source codes are available on GitHub.
 etc  
 
 ##### Folder structure  
-The following is the simplest folder structure  
+The following is the folder structure of the simplest App. [Calorie Smile Sync](https://github.com/fujitsu-pio/calorie-smile-app) has a more complicated bar folder.  
+
+We will explain the basic rules and recommendations in this section.  
 
     │  launch.json
     │  profile.json
@@ -108,7 +113,7 @@ GitHubで公開している各種アプリのアプリリソースは、フォ�
 
 |#|フォルダ、ファイル|用途|
 |:--|:-------|:---|
-|1|bar     |各ユーザーの[box内にデータ構造を展開するarchiveファイル](https://github.com/personium/api-references/blob/master/api/en/006_Box_install.md)のソース。.bar形式にZip圧縮してデプロイする（[barファイル詳細](https://github.com/personium/api-references/blob/master/api/en/301_Bar_File.md)）|
+|1|bar     |各ユーザーの[box内にデータ構造を展開するarchiveファイル](../user_guide/006_Box_install.md)のソース。.bar形式にZip圧縮してデプロイする（[barファイル詳細](https://github.com/personium/api-references/blob/master/api/en/301_Bar_File.md)）|
 |2|icon    |Homeアプリ内で表示されるicon|
 |3|launch.json|アプリの起動URIを記述したドキュメント。URLスキームをカスタムすることにより、ネイティブアプリを起動することが可能となる予定|
 |4||アプリのDefaultファイル|
