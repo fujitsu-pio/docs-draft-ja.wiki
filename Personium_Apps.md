@@ -23,6 +23,7 @@ In Personium, App is categorized according to the level of permission of APIs th
 1. [Unit Management Clients](#3-unit-management-clients)
 
 In the following sections, definitions and deployment procedures for the above GUI types will be explained.  
+For detailed deployment procedures, please check out each repository's "How to deploy" section.  
 
 ### 1. General Apps  
 General App is a Box level GUI that can perform operation on data contained in a dedicated Box which is only accessible to the corresponding App.  
@@ -126,20 +127,11 @@ The following diagram shows the folder structure of a very simple Personium App.
 |7|src/html|Source codes for mobile browser App. Usually can be deployed on a Web server.|
 |8|src/ios|Source codes for iOS App.|
 
-##### App authentication  
-Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない。  
-Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](https://personium.github.io/ja/app-developer/schema_auth.html)を参照されたい。<br>
-開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはSchema認証後トークンを別途取得する必要がある。
-
-> 補足:
-> 今後、このSchema認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
-
-
 ### 2. Cell Management Clients  
+Cell Management Client is the GUI tool for managing Cell.  
 
-Cell管理クライアントは、Cellの所有者であるユーザーがCellの管理権限相当の操作を行うためのGUIのことを指す。
-Cellの管理権限相当の操作はCellレベルAPIで
-詳細は[ここ](https://personium.github.io/ja/user_guide/001_Personium_Concepts.html)を参照。
+Cell level APIs allow administrative operations to be performed on the Cell.  
+For details, see [here](../user_guide/001_Personium_Concepts.html).  
 
 #### 機能
  Cell管理クライアントはおおまかに以下の機能を有しています。
@@ -159,23 +151,11 @@ Cellの管理権限相当の操作はCellレベルAPIで
 1. QRコード、NFC等によるCell URLの入力不要化
 1. ユーザー定義Eventの設定、発火ログの閲覧 
 
-#### サンプル実装
-
- [Homeアプリ](http://personium.io/demo/home-app/box-resources/ja/login.html?mode=global)
-
-#### How to deploy  
-
-サンプルHomeアプリの関しては、現状の実装においては特別なCellに置く必要は無く、一般的なWebサーバにデプロイすることで使用可能である。
-その場合は、URLクエリにてmode=globalを設定し、続いてtarget=[CellURL]を指定することで、ログイン対象Cellを指定することができる。
-また、PersoniumのWebDAVコレクション内に配備し、疑似Webサーバとしてアプリをデプロイする場合は、mode=localを指定することで、そのCellの特化した形で利用可能である（ローカルモード）。
-
-### How HomeApp Launches Personium App  
-#### launch.json  
-> TBD
-
-#### How to get App authenticated token  
-Please refer to [App authentication](schema_auth.md).  
-Source codes based example is available [here](https://github.com/personium/app-myboard/blob/master/src/html/js/common.js#L360).  
+#### Sample Apps  
+1. [HomeApp Repository](https://github.com/dixonsiu/app-cc-home/)    
+	- [Overview](https://github.com/dixonsiu/app-cc-home/blob/master/README.md)  
+	- [Demo with tutorial](https://demo.personium.io/democell/io_personium_demo_HomeApplication/src/login.html?lng=en)  
+	- [Demo](https://demo.personium.io/HomeApplication/__/box-resources/login.html?lng=en&mode=global)  
 
 ### 3. Unit Management Clients  
 Unit management clients are Unit level management tools that helps you manage Personium cell(s).
@@ -193,8 +173,15 @@ The above management tools require a special token (issued by the corresponding 
 1. UnitAdmin account name  
 1. UnitAdmin account password  
 
-
 #### How to deploy  
-Please check out each repository's "How to deploy" procedures for details.  
 Similar to HomeApp, Unit/Cell Manager can also be deployed on a normal Web server instead of a Personium Cell.  
 > We are also considering to build our next version of management tool in [Electron](https://electronjs.org/).  
+
+## App authentication  
+Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない。  
+Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](schema_auth.html)を参照されたい。  
+開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはSchema認証後トークンを別途取得する必要がある。
+
+> Note:　App authentication is planning to support multiple schemas (implement URL hash).  
+
+Source codes based example is available [here](https://github.com/personium/app-myboard/blob/master/src/html/js/common.js#L360).  

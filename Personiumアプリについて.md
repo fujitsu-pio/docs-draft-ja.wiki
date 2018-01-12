@@ -112,14 +112,6 @@ GitHubで公開している各種アプリのフォルダ構成は一定のル�
 |7|src/html|一般もしくはMobile browser向けアプリソース。直接アクセスする|
 |8|src/ios|iOSアプリソース。|
 
-##### アプリ認証  
-Personiumのアプリエコシステムにおいて、PDSに対する不正なアクセスを試みるフィッシングアプリからの防衛を考慮する必要があります。アプリが定義するBoxにはアプリ認証による保護を有効にすべきです。  
-
-アプリ認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関してはここを参照されたい。  
-
-開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはアプリ認証後トークンを別途取得する必要がある。  
-> 補足: 今後、アプリ認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
-
 ### 2. Cell管理クライアント（Homeアプリ）
 
 Cell管理クライアントは、Cellの所有者であるユーザーがCellの管理権限相当の操作を行うためのGUIのことを指す。
@@ -144,23 +136,11 @@ Cellの管理権限相当の操作はCellレベルAPIで
 1. QRコード、NFC等によるCell URLの入力不要化
 1. ユーザー定義Eventの設定、発火ログの閲覧 
 
-#### サンプル実装
-
- [Homeアプリ](http://personium.io/demo/home-app/box-resources/ja/login.html?mode=global)
-
-#### デプロイ方法
-
-サンプルHomeアプリの関しては、現状の実装においては特別なCellに置く必要は無く、一般的なWebサーバにデプロイすることで使用可能である。
-その場合は、URLクエリにてmode=globalを設定し、続いてtarget=[CellURL]を指定することで、ログイン対象Cellを指定することができる。
-また、PersoniumのWebDAVコレクション内に配備し、疑似Webサーバとしてアプリをデプロイする場合は、mode=localを指定することで、そのCellの特化した形で利用可能である（ローカルモード）。
-
-### Homeアプリから一般アプリ起動(ランチャー)の仕組み
-
-#### launch.json
-> TBD
-
-#### アクセス制限されたBoxのaccess tokenの取得  
-[アプリ認証](schema_auth.md)を参照してください。  
+#### サンプル実装  
+1. [ホームアプリ  
+    - [概要](https://github.com/dixonsiu/app-cc-home/blob/master/README_ja.md)  
+    - [デモ(チュートリアル有)](https://demo.personium.io/democell/io_personium_demo_HomeApplication/src/login.html?lng=ja)  
+    - [デモ](https://demo.personium.io/HomeApplication/__/box-resources/login.html?lng=ja&mode=global)  
 
 ### 3. Unit管理クライアント 
 
@@ -181,6 +161,14 @@ Unit管理クライアントはUnitレベルの操作（Cellの新規作成や�
 
 
 #### デプロイ方法
-
 UnitManagerに関しては、Homeアプリと同様に、一般的なWebサーバにデプロイすることで使用可能である。<br>
 > [Electron](https://electronjs.org/)フレームワークを用いてネイティブ化することも検討中
+
+## アプリ認証  
+Personiumのアプリエコシステムにおいて、PDSに対する不正なアクセスを試みるフィッシングアプリからの防衛を考慮する必要があります。アプリが定義するBoxにはアプリ認証による保護を有効にすべきです。  
+
+アプリ認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり。アクセス制限されたBoxのaccess tokenの取得に関しては[ここ](schema_auth.md)を参照されたい。  
+
+開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはアプリ認証後トークンを別途取得する必要がある。  
+> 補足:  
+> 今後、アプリ認証においては、URLハッシュなどを用いて複数Schemaを定義することを可能とする予定である。
