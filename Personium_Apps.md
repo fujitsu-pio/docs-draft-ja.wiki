@@ -133,23 +133,24 @@ Cell Management Client is the GUI tool for managing Cell.
 Cell level APIs allow administrative operations to be performed on the Cell.  
 For details, see [here](../user_guide/001_Personium_Concepts.html).  
 
-#### 機能
- Cell管理クライアントはおおまかに以下の機能を有しています。
+#### Functions  
+The Cell management client provides the following functions.  
 
-1. Cell管理権限（root）によるデータ全体管理
-1. AccountやRoleなどのCell制御オブジェクトや、ユーザープロフィールの登録・変更
-1. 他Cellとの関係登録、メッセージによる登録依頼 (いわゆる友達登録のようなもの)
-1. 関係登録後、アクセス許可された他Cell内データの参照
-1. アプリに紐づくBox(データ構造）のインストール
-1. アプリの起動（ランチャー）
+1. Data management through Cell management authority (root)  
+1. Registration/Modification of Cell control objects such as account and Role, or user profile  
+1. Register relationship with other Cell, request registration by message (like typical friends registration)  
+1. After relation registration, access data in another Cell that is permitted to access
+1. Installation of a Box (data structure) attached to an App  
+1. Launch an App  
+1. Send and receive messages not associated with Box  
 
-また以下の機能は計画中です
-1. アプリ利用データ権限管理、BOXアンインストール
-1. Boxに紐づかないメッセージの送受信
-1. Cell内データのエクスプローラ
-1. ネイティブアプリ実装
-1. QRコード、NFC等によるCell URLの入力不要化
-1. ユーザー定義Eventの設定、発火ログの閲覧 
+The following functions are under planning.  
+
+1. App usage data privilege management, BOX uninstallation
+1. Cell data explorer  
+1. Implementation of native App  
+1. Automated Cell URL input by QR code, NFC etc.  
+1. Configuration of user defined event, browsing of trigger log   
 
 #### Sample Apps  
 1. [HomeApp Repository](https://github.com/dixonsiu/app-cc-home/)    
@@ -178,9 +179,11 @@ Similar to HomeApp, Unit/Cell Manager can also be deployed on a normal Web serve
 > We are also considering to build our next version of management tool in [Electron](https://electronjs.org/).  
 
 ## App authentication  
-Personiumのアプリエコシステムにおいて、PDSに対する不正なフィッシングアプリからの防衛のため、アプリが定義するBoxにはSchema認証を有効にしなければならない。  
-Schema認証とは、リソースにアクセスする主体が、個人のCell認証に加えて、サービサーが管理するアプリCellによって認証する枠組みであり、詳細に関しては[ここ](schema_auth.html)を参照されたい。  
-開発作業者が、デバッグ等で一般アプリをHomeアプリから起動しない場合、Box内にアクセスするためにはSchema認証後トークンを別途取得する必要がある。
+In the Personium Apps ecosystem, in order to defend against unauthorized phishing Apps against PDS, App authentication must be enabled for the Box defined by the same App.  
+
+App authentication means that the App that accesses the data must be authenticated by the App Cell in addition to the User's Cell authentication, and see here for details.  
+
+When the App developer cannot start the App from the HomeApp properly, in order to access the Box, it is necessary to separately acquire a token after App authentication.  
 
 > Note:　App authentication is planning to support multiple schemas (implement URL hash).  
 
