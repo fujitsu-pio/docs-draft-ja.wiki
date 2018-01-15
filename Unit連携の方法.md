@@ -85,14 +85,18 @@ Personiumユニットエコシステムへ参加させる場合は、Personium�
 https://github.com/personium/ansible/blob/master/3-server_unit/How_to_generate_Self-signed_Unit_Certificate.md
 
 
-
 ### 秘密鍵と証明書の設定
 
 発行された証明書と自身が1で作成した秘密鍵をサーバに設定します。ユニット設定ファイルの以下項目の設定を行ってください。
 
-1. x509.crt
-1. x509.root
+|x509.key|ユニット秘密鍵|
+|x509.crt|ユニット証明書|
+|x509.root|ユニット証明書発行者の証明書|
+
+x509.rootについては、複数のファイルの指定が可能です。
+何も指定しなければPersonium公式CAの証明書は自動的に信頼されます。(キーの定義もしない)
+何等かの設定を行えばこの動作は無効化されるので、Personiumプロジェクトのエコシステムに参加
+させたくない場合は、何等かの設定を行ってください。
 
 参照：
 https://personium.github.io/ja/server-operator/unit_config_list.html
-
