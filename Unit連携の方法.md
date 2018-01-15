@@ -34,6 +34,42 @@ x509の証明書発行を受ける手順は、SSL/TLSのサーバ証明書発行
 
 ### 秘密鍵とCSRの作成
 
+#### Create secret key
+
+```console
+    # openssl genrsa -out unit.key 2048 -outform DER
+```  
+
+**Example:)**
+
+```console
+    # openssl genrsa -out unit.key 2048 -outform DER
+    Generating RSA private key, 2048 bit long modulus
+    ............................................................+++
+    ...................................................+++
+    e is 65537 (0x10001)
+    -----------------------------------------------------------------------------------
+```
+
+ここで得られたunit.keyが秘密鍵です。
+Confirm that the unit.key is created
+
+```console
+    # ls -l
+```
+
+**Example:)**
+
+```console
+    # ls
+    total 4
+    -rw-r--r--. 1 root root 1675 Sep  1 20:27 unit.key
+```
+
+#### Create CSR
+
+unit.keyを使ってCSRを作成します。以下で得られるunit.csrがCSRです。
+
 ```console
   # openssl req -new -key unit.key -out unit.csr
     > enter the required information interactively.
@@ -66,7 +102,6 @@ x509の証明書発行を受ける手順は、SSL/TLSのサーバ証明書発行
 
 ```
 
-ここで得られたunit.keyが秘密鍵で、unit.csrがCSRです。
 
 
 ### CSRをもとに証明書の発行を受ける
