@@ -34,6 +34,38 @@ x509の証明書発行を受ける手順は、SSL/TLSのサーバ証明書発行
 
 ### 秘密鍵とCSRの作成
 
+```console
+  # openssl req -new -key unit.key -out unit.csr
+    > enter the required information interactively.
+      * Common Name value should be the unit domain name (required)
+```
+
+**Example:)**
+
+
+```console
+    # openssl req -new -key unit.key -out unit.csr
+    You are about to be asked to enter information that will be incorporated
+    into your certificate request.
+    What you are about to enter is what is called a Distinguished Name or a DN.
+    There are quite a few fields but you can leave some blank
+    For some fields there will be a default value,
+    If you enter '.', the field will be left blank.
+    -----
+    Country Name (2 letter code) [XX]:
+    State or Province Name (full name) []:
+    Locality Name (eg, city) [Default City]:
+    Organization Name (eg, company) [Default Company Ltd]:
+    Organizational Unit Name (eg, section) []:
+    Common Name (eg, your name or your server's hostname) []:example.com            <* Enter the unit domain name (required)
+    Email Address []:
+    Please enter the following 'extra' attributes
+    to be sent with your certificate request
+    A challenge password []:
+    An optional company name []:
+
+```
+
 https://qiita.com/takech9203/items/5206f8e2572e95209bbc
 
 ### 秘密鍵と証明書の設定
