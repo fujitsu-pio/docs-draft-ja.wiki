@@ -21,7 +21,7 @@ PersoniumのUnitはそれぞれ別々に立てられたものが連携しあう�
 一方で、オープンソースPersoniumコミュニティとして認証局を運営しておりますので、もしPersoniumの主旨にご賛同いただけるのであれば、
 ぜひこのエコシステムに参加してください。
 
-## 証明書の発行依頼
+## 証明書発行までの流れ
 
 x509の証明書発行を受ける手順は、SSL/TLSのサーバ証明書発行を受ける手順と同じです。
 
@@ -66,7 +66,25 @@ x509の証明書発行を受ける手順は、SSL/TLSのサーバ証明書発行
 
 ```
 
-https://qiita.com/takech9203/items/5206f8e2572e95209bbc
+ここで得られたunit.keyが秘密鍵で、unit.csrがCSRです。
+
+
+### CSRをもとに証明書の発行を受ける
+
+#### Personiumプロジェクトに依頼する場合
+
+Personiumユニットエコシステムへ参加させる場合は、Personiumプロジェクトにユニット証明書の発行を依頼してください。
+
+⇒Slackコミュニティで依頼を出してください。
+
+
+#### 自己発行する場合
+
+他のユニットと連携させない設定をする場合は、自己署名のユニット証明書を設定することによりこれを行うことができます。
+
+https://github.com/personium/ansible/blob/master/3-server_unit/How_to_generate_Self-signed_Unit_Certificate.md
+
+
 
 ### 秘密鍵と証明書の設定
 
@@ -77,20 +95,4 @@ https://qiita.com/takech9203/items/5206f8e2572e95209bbc
 
 参照：
 https://personium.github.io/ja/server-operator/unit_config_list.html
-
-## 証明書の発行依頼
-
-
-### Personiumプロジェクトに依頼する場合
-
-Personiumユニットエコシステムへ参加させる場合は、Personiumプロジェクトにユニット証明書の発行を依頼してください。
-
-⇒Slackコミュニティで依頼を出してください。
-
-
-### 自己発行する場合
-
-他のユニットと連携させない設定をする場合は、自己署名のユニット証明書を設定することによりこれを行うことができます。
-
-https://github.com/personium/ansible/blob/master/3-server_unit/How_to_generate_Self-signed_Unit_Certificate.md
 
