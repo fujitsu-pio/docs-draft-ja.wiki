@@ -1,5 +1,5 @@
 # Note  
-You can get the template from your environment and then save it to your command folder ("md2html"). Then, modify the command to take --data-dir option.  
+You can get the template from your environment and then save it to your command folder ("md2html"). Then, modify the command to take --data-dir option. For details see [here](https://github.com/personium/personium_md2html/pull/1). 
 
 # Sample  
 1. Execute the following command to find out where is the data directory for user.  
