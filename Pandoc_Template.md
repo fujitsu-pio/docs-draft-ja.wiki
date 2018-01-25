@@ -22,3 +22,6 @@
 
 1. Result.  
 ![image](images/diff.png)  
+
+> [Reference](https://pandoc.org/MANUAL.html#templates)  
+
