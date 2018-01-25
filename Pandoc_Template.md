@@ -1,3 +1,7 @@
+# Note  
+You can get the template from your environment and then save it to your command folder ("md2html"). Then, modify the command to take --data-dir option.  
+
+# Sample  
 1. Execute the following command to find out where is the data directory for user.  
 
         Z:\K5\Personium Docs\md2html\src>pandoc --version
