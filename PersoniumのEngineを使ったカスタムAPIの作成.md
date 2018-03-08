@@ -54,7 +54,7 @@ function(request) {
   var res = { 
     key: "helloWorld",
     message: "Hello World !!"
-  } 
+  }; 
   return {
         status: 200,
         headers: {"Content-Type":"application/json"},
@@ -89,6 +89,20 @@ function(request) {
 }
 ```
 
-#### リクエストボディのパース
+#### リクエストボディの読み取り
+
+##### 短いテキストの場合
 
     var bodyString = request.input.readAll();
+
+##### バイナリや長大なテキストの場合
+
+未稿
+
+#### リクエストボディのパース
+
+##### x-www-formurlencodedの場合
+    var bodyString = request.input.readAll();
+
+##### JSONの場合
+
