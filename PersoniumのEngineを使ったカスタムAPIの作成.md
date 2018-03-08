@@ -37,15 +37,57 @@ Cellマネージャで__srcディレクトリにアップロード
 
 #### HTMLでのレスポンス
 
+```
+function(request) {
+  return {
+        status: 200,
+        headers: {"Content-Type":"text/html"},
+        body: ["<html><body><h2>Hello World !!</h2></body></html>"]
+  };
+}
+```
+
 #### JSONでのレスポンス
+
+```
+function(request) {
+  var res = { 
+    key: "helloWorld",
+    message: "Hello World !!"
+  } 
+  return {
+        status: 200,
+        headers: {"Content-Type":"application/json"},
+        body: [JSON.stringify(res)]
+  };
+}
+```
+
 
 #### ステータスコードを変えてみる
 
 301にして http://personium.ioにリダイレクト
 
+```
+function(request) {
+  return {
+        status: 301,
+        headers: {"Location":"http://personium.io"}
+  };
+}
+```
+
+
 ### リクエストの受取
 
+
 リクエストの情報は関数の引数で受け取ることができます。
+```
+function(request) {
+  // request これです
+　.... 
+}
+```
 
 #### リクエストボディのパース
 
