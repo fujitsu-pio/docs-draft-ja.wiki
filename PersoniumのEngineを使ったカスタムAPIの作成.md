@@ -93,7 +93,7 @@ function(request) {
 
 ##### 短いテキストの場合
 
-    var bodyString = request.input.readAll();
+    var reqString = request.input.readAll();
 
 ##### バイナリや長大なテキストの場合
 
@@ -102,7 +102,8 @@ function(request) {
 #### リクエストボディのパース
 
 ##### x-www-formurlencodedの場合
-    var bodyString = request.input.readAll();
+    var params = _p.util.queryParse(reqString);
 
 ##### JSONの場合
 
+    var req = JSON.parse(reqString);
