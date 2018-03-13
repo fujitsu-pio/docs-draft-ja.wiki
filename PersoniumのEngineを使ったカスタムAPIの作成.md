@@ -93,14 +93,13 @@ requestオブジェクトのプロパティとして以下のとおり情報が�
 |キー|用途|
 |:--|:--|
 |method|メソッドが取得できます。|
-|header|ヘッダ情報が取得できます。|
+|headers|ヘッダ情報が取得できます。|
 
 
 
 #### メソッドに応じて処理を振り分ける
 
-
-POST 以外はNG
+GETメソッド以外はエラーとする
 
 ```
 function(request) {
@@ -131,8 +130,17 @@ function(request) {
 #### リクエストボディのパース
 
 ##### x-www-formurlencodedの場合
+
+Personium Engineが提供しているユーティリティ関数を用いてパース可能です。
+
+```
     var params = _p.util.queryParse(reqString);
+```
 
 ##### JSONの場合
 
+標準のJSONオブジェクトを使ってパースが可能です。
+
+```
     var req = JSON.parse(reqString);
+```
