@@ -80,7 +80,6 @@ function(request) {
 
 ### リクエストの受取
 
-
 リクエストの情報は関数の引数で受け取ることができます。
 ```
 function(request) {
@@ -88,6 +87,36 @@ function(request) {
 　.... 
 }
 ```
+
+requestオブジェクトのプロパティとして以下のとおり情報が取得可能です。
+
+|キー|用途|
+|:--|:--|
+|method|メソッドが取得できます。|
+|header|ヘッダ情報が取得できます。|
+
+
+
+#### メソッドに応じて処理を振り分ける
+
+
+POST 以外はNG
+
+```
+function(request) {
+  if (request.method !== 'GET') {
+    return {
+      status: 405,
+      body: ['Method Not Allowed']
+    };
+  }
+  return {
+        status: 200,
+        body: ["GET method is fine"]
+  };
+}
+```
+
 
 #### リクエストボディの読み取り
 
